@@ -1,0 +1,14 @@
+{
+  "Flu": "General Physician",
+  "Common Cold": "General Physician",
+  "COVID-19": "Pulmonologist",
+  "Dengue": "General Physician",
+  "Migraine": "Neurologist",
+  "Bronchitis": "Pulmonologist",
+  "Pneumonia": "Pulmonologist",
+  "Allergies": "Dermatologist",
+  "Asthma": "Pulmonologist",
+  "Gastroenteritis": "Gastroenterologist",
+  "Hypertension": "Cardiologist",
+  "Diabetes": "Endocrinologist"
+}

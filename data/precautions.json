@@ -1,0 +1,87 @@
+{
+  "Flu": [
+    "Drink plenty of fluids",
+    "Get adequate rest",
+    "Monitor your fever",
+    "Use fever-reducing medication if recommended",
+    "Avoid close contact with others",
+    "Practice good hygiene"
+  ],
+  "Common Cold": [
+    "Stay hydrated",
+    "Get rest",
+    "Use saline nasal drops",
+    "Gargle with salt water",
+    "Consume vitamin C rich foods"
+  ],
+  "COVID-19": [
+    "Isolate yourself immediately",
+    "Contact a healthcare provider",
+    "Monitor oxygen levels if possible",
+    "Stay hydrated",
+    "Do not self-medicate with antibiotics"
+  ],
+  "Dengue": [
+    "Stay hydrated with electrolytes",
+    "Avoid self-medication, especially aspirin",
+    "Monitor platelet count",
+    "Get complete bed rest",
+    "Consult a doctor immediately"
+  ],
+  "Migraine": [
+    "Rest in a dark, quiet room",
+    "Stay hydrated",
+    "Apply cold compress to head",
+    "Avoid triggering foods and stress",
+    "Consider prescribed medications"
+  ],
+  "Bronchitis": [
+    "Get adequate rest",
+    "Stay hydrated",
+    "Use a humidifier",
+    "Avoid irritants and smoke",
+    "Consult a doctor for prescribed medication"
+  ],
+  "Pneumonia": [
+    "Seek immediate medical attention",
+    "Stay in bed",
+    "Keep yourself warm",
+    "Drink warm fluids",
+    "Take prescribed antibiotics as directed"
+  ],
+  "Allergies": [
+    "Identify and avoid allergens",
+    "Keep surroundings clean",
+    "Use prescribed antihistamines",
+    "Take cold baths with mild soap",
+    "Consult a dermatologist"
+  ],
+  "Asthma": [
+    "Use your inhaler as prescribed",
+    "Avoid known triggers",
+    "Monitor your breathing",
+    "Stay in a clean environment",
+    "Seek immediate help if severe"
+  ],
+  "Gastroenteritis": [
+    "Stay hydrated with oral rehydration solutions",
+    "Eat bland, easy-to-digest foods",
+    "Avoid dairy and fatty foods",
+    "Get complete rest",
+    "Consult a doctor if symptoms persist"
+  ],
+  "Hypertension": [
+    "Reduce salt intake",
+    "Exercise regularly",
+    "Maintain a healthy diet",
+    "Manage stress through meditation",
+    "Take prescribed medications consistently"
+  ],
+  "Diabetes": [
+    "Monitor blood sugar levels regularly",
+    "Follow a balanced diet",
+    "Exercise at least 30 minutes daily",
+    "Take medications as prescribed",
+    "Consult your endocrinologist regularly"
+  ]
+}

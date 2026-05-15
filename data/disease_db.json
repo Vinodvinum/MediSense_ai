@@ -1,0 +1,50 @@
+{
+  "Flu": {
+    "symptoms": ["fever", "cough", "headache", "body pain", "fatigue", "chills"],
+    "severity": "moderate"
+  },
+  "Common Cold": {
+    "symptoms": ["cough", "sneezing", "runny nose", "sore throat", "fatigue"],
+    "severity": "mild"
+  },
+  "COVID-19": {
+    "symptoms": ["fever", "cough", "loss of taste", "loss of smell", "fatigue", "shortness of breath"],
+    "severity": "high"
+  },
+  "Dengue": {
+    "symptoms": ["fever", "joint pain", "rash", "headache", "muscle pain", "chills"],
+    "severity": "high"
+  },
+  "Migraine": {
+    "symptoms": ["headache", "nausea", "vomiting", "light sensitivity", "fatigue"],
+    "severity": "moderate"
+  },
+  "Bronchitis": {
+    "symptoms": ["cough", "chest pain", "fatigue", "shortness of breath", "fever"],
+    "severity": "moderate"
+  },
+  "Pneumonia": {
+    "symptoms": ["fever", "cough", "chest pain", "shortness of breath", "fatigue"],
+    "severity": "high"
+  },
+  "Allergies": {
+    "symptoms": ["sneezing", "runny nose", "itchy eyes", "rash", "cough"],
+    "severity": "mild"
+  },
+  "Asthma": {
+    "symptoms": ["shortness of breath", "chest pain", "cough", "wheezing", "fatigue"],
+    "severity": "moderate"
+  },
+  "Gastroenteritis": {
+    "symptoms": ["nausea", "vomiting", "diarrhea", "abdominal pain", "fever"],
+    "severity": "moderate"
+  },
+  "Hypertension": {
+    "symptoms": ["headache", "dizziness", "chest pain", "fatigue", "nausea"],
+    "severity": "high"
+  },
+  "Diabetes": {
+    "symptoms": ["fatigue", "thirst", "frequent urination", "headache", "blurred vision"],
+    "severity": "high"
+  }
+}

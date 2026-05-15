@@ -1,0 +1,524 @@
+MediSense AI — 2-Hour MVP Blueprint
+
+A practical blueprint for building an impressive healthcare diagnosis chatbot prototype in 2 hours using Python + Streamlit with help from GitHub Copilot.
+
+
+---
+
+🎯 Project Goal
+
+Build a working AI-powered healthcare assistant that:
+
+Accepts symptoms in natural language.
+
+Extracts symptoms using NLP.
+
+Predicts possible diseases.
+
+Detects emergency conditions.
+
+Recommends specialists.
+
+Displays confidence scores.
+
+Provides precautions.
+
+
+
+---
+
+🏗️ High-Level Architecture
+
+┌──────────────────────────────┐
+│           User               │
+│ Types symptoms in UI         │
+└──────────────┬───────────────┘
+               │
+               ▼
+┌──────────────────────────────┐
+│     Streamlit Frontend       │
+│ Text box + button + charts   │
+└──────────────┬───────────────┘
+               │
+               ▼
+┌──────────────────────────────┐
+│       NLP Extractor          │
+│ Extract symptom keywords     │
+└──────────────┬───────────────┘
+               │
+               ▼
+┌──────────────────────────────┐
+│   Disease Prediction Engine  │
+│ Match symptoms to diseases   │
+└──────────────┬───────────────┘
+               │
+        ┌──────┴──────┐
+        ▼             ▼
+┌──────────────┐ ┌────────────────┐
+│ Emergency    │ │ Specialist     │
+│ Detector     │ │ Recommender    │
+└──────┬───────┘ └──────┬─────────┘
+       │                │
+       └──────┬─────────┘
+              ▼
+┌──────────────────────────────┐
+│ Response Formatter           │
+│ Diseases + advice + chart    │
+└──────────────┬───────────────┘
+               │
+               ▼
+┌──────────────────────────────┐
+│ Streamlit Output Dashboard   │
+└──────────────────────────────┘
+
+
+---
+
+👤 User Workflow
+
+Step 1
+
+User opens the app.
+
+Step 2
+
+User enters:
+
+> "I have fever, cough, headache, and body pain."
+
+
+
+Step 3
+
+NLP extractor identifies:
+
+fever
+
+cough
+
+headache
+
+body pain
+
+
+Step 4
+
+Disease engine calculates likely diseases.
+
+Step 5
+
+Emergency detector checks for red-flag symptoms.
+
+Step 6
+
+Specialist recommender suggests a doctor.
+
+Step 7
+
+The app displays:
+
+Top predicted diseases
+
+Confidence scores
+
+Emergency alert (if needed)
+
+Recommended specialist
+
+Precautions
+
+
+
+---
+
+📁 Folder Structure
+
+medisense-ai/
+│
+├── app.py                     # Streamlit UI
+├── requirements.txt           # Python dependencies
+├── README.md                  # Project documentation
+├── .gitignore
+│
+├── src/
+│   ├── __init__.py
+│   ├── config.py              # Constants and settings
+│   ├── nlp_extractor.py       # Symptom extraction logic
+│   ├── disease_engine.py      # Disease prediction
+│   ├── emergency_detector.py  # Emergency rules
+│   ├── specialist.py          # Specialist recommendation
+│   ├── precautions.py         # Safety advice
+│   └── utils.py               # Helper functions
+│
+├── data/
+│   ├── disease_db.json        # Disease to symptom mapping
+│   ├── specialists.json       # Disease to doctor mapping
+│   └── precautions.json       # Disease precautions
+│
+├── assets/
+│   └── screenshot.png
+│
+└── tests/
+    ├── test_disease_engine.py
+    └── test_nlp_extractor.py
+
+
+---
+
+📦 requirements.txt
+
+streamlit
+pandas
+plotly
+spacy
+
+Optional:
+
+python-dotenv
+pytest
+
+
+---
+
+🧠 Core Modules
+
+1. NLP Extractor
+
+Extracts symptoms from user text.
+
+Input:
+
+I have fever and headache.
+
+Output:
+
+["fever", "headache"]
+
+
+---
+
+2. Disease Engine
+
+Matches symptoms to disease patterns and scores them.
+
+
+---
+
+3. Emergency Detector
+
+Detects critical symptoms such as:
+
+chest pain
+
+shortness of breath
+
+severe bleeding
+
+unconsciousness
+
+
+
+---
+
+4. Specialist Recommender
+
+Maps diseases to doctors.
+
+Example:
+
+Flu → General Physician
+
+Migraine → Neurologist
+
+Skin Allergy → Dermatologist
+
+
+
+---
+
+5. Precautions Module
+
+Returns simple advice.
+
+Example:
+
+Drink fluids
+
+Take rest
+
+Monitor symptoms
+
+
+
+---
+
+🗂️ Example disease_db.json
+
+{
+  "Flu": ["fever", "cough", "headache", "body pain"],
+  "Common Cold": ["cough", "sneezing", "runny nose"],
+  "Dengue": ["fever", "joint pain", "rash"],
+  "Migraine": ["headache", "nausea", "light sensitivity"],
+  "COVID-19": ["fever", "cough", "loss of taste"]
+}
+
+
+---
+
+🗂️ Example specialists.json
+
+{
+  "Flu": "General Physician",
+  "Dengue": "General Physician",
+  "Migraine": "Neurologist",
+  "COVID-19": "Pulmonologist"
+}
+
+
+---
+
+🗂️ Example precautions.json
+
+{
+  "Flu": ["Drink plenty of fluids", "Rest", "Monitor fever"],
+  "Dengue": ["Stay hydrated", "Avoid self-medication", "Consult a doctor"],
+  "Migraine": ["Rest in a dark room", "Stay hydrated"]
+}
+
+
+---
+
+🧮 Disease Prediction Logic
+
+score = matched_symptoms / total_disease_symptoms
+confidence = round(score * 100, 2)
+
+Diseases are sorted by highest confidence.
+
+
+---
+
+🚨 Emergency Rules
+
+If any of the following symptoms appear:
+
+chest pain
+
+shortness of breath
+
+severe headache with confusion
+
+fainting
+
+severe dehydration
+
+
+Display:
+
+> "Seek immediate medical attention."
+
+
+
+
+---
+
+🖥️ Streamlit UI Layout
+
+Sidebar
+
+Project title
+
+Disclaimer
+
+
+Main Section
+
+Symptom text area
+
+Analyze button
+
+
+Results
+
+Extracted symptoms
+
+Top diseases table
+
+Confidence bar chart
+
+Emergency warning
+
+Specialist recommendation
+
+Precautions
+
+
+
+---
+
+🔄 Application Flow
+
+User Input
+   ↓
+Extract Symptoms
+   ↓
+Predict Diseases
+   ↓
+Detect Emergency
+   ↓
+Recommend Specialist
+   ↓
+Show Precautions
+   ↓
+Render Dashboard
+
+
+---
+
+🧪 Example Input/Output
+
+Input
+
+> I have fever, cough, and headache.
+
+
+
+Output
+
+Predicted Diseases
+
+1. Flu — 85%
+
+
+2. COVID-19 — 70%
+
+
+3. Common Cold — 60%
+
+
+
+Specialist
+
+General Physician
+
+Precautions
+
+Drink fluids
+
+Rest
+
+Monitor fever
+
+
+Emergency Alert
+
+No emergency symptoms detected.
+
+
+---
+
+⏱️ 2-Hour Build Plan
+
+0–15 min
+
+Create project folders and install dependencies.
+
+15–45 min
+
+Build disease prediction engine.
+
+45–60 min
+
+Implement emergency and specialist modules.
+
+60–100 min
+
+Build Streamlit UI.
+
+100–120 min
+
+Testing, README, screenshots.
+
+
+---
+
+🤖 Master GitHub Copilot Prompt
+
+Build a production-quality Python project named MediSense AI using Streamlit.
+
+Requirements:
+1. Create a symptom-based healthcare diagnosis chatbot.
+2. User enters symptoms in natural language.
+3. Extract symptom keywords using simple NLP.
+4. Load disease-to-symptom mapping from data/disease_db.json.
+5. Calculate confidence scores based on symptom overlap.
+6. Return the top 5 diseases.
+7. Detect emergency symptoms such as chest pain and shortness of breath.
+8. Recommend specialists using data/specialists.json.
+9. Show precautions using data/precautions.json.
+10. Build a clean Streamlit UI with:
+   - Text area
+   - Analyze button
+   - Extracted symptoms
+   - Disease prediction table
+   - Plotly bar chart
+   - Emergency warning
+   - Specialist recommendation
+   - Precautions list
+11. Organize code into the folder structure described in this blueprint.
+12. Add docstrings, comments, and type hints.
+13. Create a README.md with setup instructions.
+14. Add basic unit tests.
+15. Include a medical disclaimer stating this is for educational purposes only.
+
+
+---
+
+▶️ Run Commands
+
+python -m venv venv
+source venv/bin/activate   # macOS/Linux
+venv\Scripts\activate      # Windows
+pip install -r requirements.txt
+streamlit run app.py
+
+
+---
+
+📄 README Summary
+
+MediSense AI
+
+An AI-powered healthcare diagnosis assistant that predicts possible diseases from symptoms, detects emergencies, recommends specialists, and provides precautions.
+
+
+---
+
+💼 Resume Bullet
+
+Developed MediSense AI, a Streamlit-based healthcare assistant that extracts symptoms from natural language, predicts diseases using confidence scoring, detects emergency conditions, and recommends specialists.
+
+
+---
+
+🚀 Future Enhancements
+
+Medical report OCR
+
+Voice assistant
+
+Multilingual support
+
+RAG with trusted medical knowledge
+
+User authentication
+
+Cloud deployment
+
+
+
+---
+
+⚠️ Medical Disclaimer
+
+This application is for educational purposes only and does not provide professional medical advice, diagnosis, or treatment.
