@@ -611,6 +611,7 @@ def render_encyclopedia_tab(modules: Dict) -> None:
     encyclopedia = modules["encyclopedia"]
     
     st.markdown("**🔍 How to use:** Type a disease, symptom, medication, or first-aid topic. Example: 'diabetes', 'shortness of breath', 'paracetamol'.")
+    st.markdown("")
     search_type = st.selectbox("Search for:", ["Disease", "Symptom", "Medication", "First Aid"], key="enc_search_type")
     search_query = st.text_input("Enter search term...", placeholder="Example: diabetes, fever, paracetamol", key="enc_search")
     
@@ -656,25 +657,25 @@ def render_encyclopedia_tab(modules: Dict) -> None:
         elif search_type == "First Aid":
             result = encyclopedia.get_first_aid(search_query)
             if result:
-                st.markdown(f"### {result.get('condition', 'First Aid')}")
+                st.markdown(f"### 🚑 {result.get('condition', 'First Aid')}")
                 if result.get('steps'):
                     st.markdown("**Steps:**")
                     for i, step in enumerate(result.get('steps', []), 1):
                         st.markdown(f"{i}. {step}")
             else:
-                st.warning("First aid info not found.")
+                st.warning("⚠️ First aid info not found.")
     else:
-        st.info("Enter a search query to find medical information.")
+        st.info("📝 Enter a search query to find medical information.")
 
 
 def render_hospital_finder_tab(modules: Dict) -> None:
     """Render hospital finder tab (Mysuru area only)."""
-    st.markdown("<div class='section-title'>Hospital Finder - Mysuru Area</div>", unsafe_allow_html=True)
+    st.markdown("<div class='section-title'>🏥 Hospital Finder - Mysuru Area</div>", unsafe_allow_html=True)
     st.markdown("<div class='section-subtitle'>Find hospitals and medical facilities in Mysuru.</div>", unsafe_allow_html=True)
     
     hospital_finder = modules["hospital_finder"]
     
-    st.markdown("**Tip:** Use 'Emergency Services' to quickly list 24/7 hospitals. Example: select 'Specialty' then 'Cardiology' to find heart care centers.")
+    st.markdown("**💡 Tip:** Use 'Emergency Services' to quickly list 24/7 hospitals. Example: select 'Specialty' then 'Cardiology' to find heart care centers.")
     search_type = st.selectbox("Search by:", ["Specialty", "Category", "All Hospitals", "Emergency Services"], key="hosp_search_type")
     
     if search_type == "Specialty":
@@ -683,7 +684,7 @@ def render_hospital_finder_tab(modules: Dict) -> None:
         hospitals = hospital_finder.search_by_specialty(selected_specialty)
         
         if hospitals:
-            st.markdown(f"### {len(hospitals)} hospital(s) offering {selected_specialty}")
+            st.markdown(f"### 🏥 {len(hospitals)} hospital(s) offering {selected_specialty}")
             for hospital in hospitals:
                 with st.expander(f"{hospital.get('name')} ({hospital.get('category')})"):
                     st.markdown(f"**Phone:** {hospital.get('phone')}")
@@ -699,7 +700,7 @@ def render_hospital_finder_tab(modules: Dict) -> None:
         hospitals = hospital_finder.search_by_category(category)
         
         if hospitals:
-            st.markdown(f"### {category} Hospitals ({len(hospitals)} found)")
+            st.markdown(f"### 🏥 {category} Hospitals ({len(hospitals)} found)")
             for hospital in hospitals:
                 with st.expander(f"{hospital.get('name')}"):
                     st.markdown(f"**Specialties:** {', '.join(hospital.get('specialties', []))}")
@@ -710,7 +711,7 @@ def render_hospital_finder_tab(modules: Dict) -> None:
     
     elif search_type == "All Hospitals":
         hospitals = hospital_finder.get_all_hospitals()
-        st.markdown(f"### All Hospitals in Mysuru ({len(hospitals)} found)")
+        st.markdown(f"### 🏥 All Hospitals in Mysuru ({len(hospitals)} found)")
         for hospital in hospitals:
             with st.expander(f"{hospital.get('name')} - {hospital.get('category')}"):
                 st.markdown(f"**Specialties:** {', '.join(hospital.get('specialties', []))}")
@@ -719,7 +720,7 @@ def render_hospital_finder_tab(modules: Dict) -> None:
     
     elif search_type == "Emergency Services":
         hospitals = hospital_finder.get_emergency_hospitals()
-        st.markdown(f"### 24/7 Emergency Services ({len(hospitals)} found)")
+        st.markdown(f"### 🚑 24/7 Emergency Services ({len(hospitals)} found)")
         for hospital in hospitals:
             with st.expander(f"{hospital.get('name')} - {hospital.get('category')}"):
                 st.markdown(f"**Phone:** {hospital.get('phone')}")
@@ -729,12 +730,12 @@ def render_hospital_finder_tab(modules: Dict) -> None:
 
 def render_lab_reference_tab(modules: Dict) -> None:
     """Render lab test reference tab."""
-    st.markdown("<div class='section-title'>Lab Test Reference</div>", unsafe_allow_html=True)
+    st.markdown("<div class='section-title'>🔬 Lab Test Reference</div>", unsafe_allow_html=True)
     st.markdown("<div class='section-subtitle'>Lab test ranges, interpretations, and guidelines.</div>", unsafe_allow_html=True)
     
     lab_reference = modules["lab_reference"]
     
-    st.markdown("**Example:** Select 'Complete Blood Count (CBC)' to see normal ranges and interpretation. Use this to understand common tests before visiting a lab.")
+    st.markdown("**📋 Example:** Select 'Complete Blood Count (CBC)' to see normal ranges and interpretation. Use this to understand common tests before visiting a lab.")
     test_names = lab_reference.get_test_names()
     selected_test = st.selectbox("Select a lab test:", test_names, key="lab_test")
     
@@ -756,12 +757,12 @@ def render_lab_reference_tab(modules: Dict) -> None:
 
 def render_nutrition_tab(modules: Dict) -> None:
     """Render nutrition guide tab."""
-    st.markdown("<div class='section-title'>Nutrition Guide</div>", unsafe_allow_html=True)
+    st.markdown("<div class='section-title'>🥗 Nutrition Guide</div>", unsafe_allow_html=True)
     st.markdown("<div class='section-subtitle'>Personalized nutrition recommendations for health conditions.</div>", unsafe_allow_html=True)
     
     nutrition_guide = modules["nutrition_guide"]
     
-    st.markdown("**Quick example:** Select 'Type 2 Diabetes' to view foods to eat/avoid and meal planning tips.")
+    st.markdown("**🍽️ Quick example:** Select 'Type 2 Diabetes' to view foods to eat/avoid and meal planning tips.")
     conditions = nutrition_guide.get_all_conditions()
     selected_condition = st.selectbox("Select a condition:", conditions, key="nutrition_condition")
     
@@ -794,21 +795,21 @@ def render_nutrition_tab(modules: Dict) -> None:
 
 def render_about_tab() -> None:
     """Render about tab."""
-    st.markdown("<div class='section-title'>About MediSense AI</div>", unsafe_allow_html=True)
+    st.markdown("<div class='section-title'>ℹ️ About MediSense AI</div>", unsafe_allow_html=True)
     
     st.markdown("""
-    ### Comprehensive Healthcare Platform
+    ### 🏥 Comprehensive Healthcare Platform
     
     **MediSense AI** provides:
     
-    - **AI Symptom Analysis** - Smart symptom extraction and disease prediction
-    - **Medical Encyclopedia** - Searchable medical information database
-    - **Hospital Finder** - Locate hospitals in Mysuru by specialty
-    - **Lab Reference** - Lab test ranges and interpretations
-    - **Nutrition Guide** - Personalized dietary recommendations
-    - **Emergency Detection** - Identifies critical symptoms
+    - **🤖 AI Symptom Analysis** - Smart symptom extraction and disease prediction
+    - **📚 Medical Encyclopedia** - Searchable medical information database
+    - **🏨 Hospital Finder** - Locate hospitals in Mysuru by specialty
+    - **🔬 Lab Reference** - Lab test ranges and interpretations
+    - **🥗 Nutrition Guide** - Personalized dietary recommendations
+    - **⚠️ Emergency Detection** - Identifies critical symptoms
     
-    ### Technologies
+    ### 💻 Technologies
     
     - **Python 3.12+** - Core runtime
     - **Streamlit** - Web framework
@@ -816,54 +817,54 @@ def render_about_tab() -> None:
     - **Plotly** - Data visualization
     - **JSON** - Data storage
     
-    ### Disclaimer
+    ### ⚠️ Disclaimer
     """)
     
     st.markdown(MEDICAL_DISCLAIMER)
     
     st.markdown("""
     ---
-    **Version:** 2.0.0 | **Status:** Production Ready
+    **Version:** 2.0.0 | **Status:** ✅ Production Ready
     """)
 
 def render_user_guide_tab(modules: Dict) -> None:
     """Render the user guide tab describing inputs, outputs, and examples for every tab."""
-    st.markdown("<div class='section-title'>User Guide</div>", unsafe_allow_html=True)
+    st.markdown("<div class='section-title'>📖 User Guide</div>", unsafe_allow_html=True)
     st.markdown("<div class='section-subtitle'>How to use each tab, accepted inputs, and example workflows.</div>", unsafe_allow_html=True)
 
     # Chatbot / Symptom Analysis
-    st.markdown("**Chatbot (Symptom Analysis)**")
+    st.markdown("**💬 Chatbot (Symptom Analysis)**")
     st.markdown("- Input: Select symptoms from categorized lists, then add free-text symptoms when needed.")
     st.markdown("- Example: Choose 'High Fever (hyperpyrexia)' and type '103 F for 2 days with body pain'.")
     st.markdown("- Output: Detected symptoms, predicted conditions (with confidence), emergency alerts, specialist recommendation.")
 
     # Encyclopedia
-    st.markdown("**Medical Encyclopedia**")
+    st.markdown("**📚 Medical Encyclopedia**")
     st.markdown("- Input: Single-word or short phrase (disease, symptom, medication, or first-aid topic).")
     st.markdown("- Example queries: 'asthma', 'shortness of breath', 'ibuprofen', 'burn first aid'")
     st.markdown("- Output: Definitions, symptoms, treatments, prevention, and stepwise first-aid instructions.")
 
     # Hospital Finder
-    st.markdown("**Hospital Finder (Mysuru)**")
+    st.markdown("**🏨 Hospital Finder (Mysuru)**")
     st.markdown("- Input: Choose 'Specialty' or 'Category' from dropdowns; 'Emergency Services' lists 24/7 hospitals.")
     st.markdown("- Example: Select 'Specialty' then 'Pediatrics' to find children's hospitals and contact details.")
 
     # Lab Reference
-    st.markdown("**Lab Reference**")
+    st.markdown("**🔬 Lab Reference**")
     st.markdown("- Input: Select a lab test from the list.")
     st.markdown("- Example: 'Lipid Panel' shows normal ranges, units, and typical interpretation notes.")
 
     # Nutrition Guide
-    st.markdown("**Nutrition Guide**")
+    st.markdown("**🥗 Nutrition Guide**")
     st.markdown("- Input: Pick a health condition to receive recommended foods and meal planning tips.")
     st.markdown("- Example: Choose 'Hypertension' to get sodium-reduction tips and heart-healthy foods.")
 
     # About / Safety
-    st.markdown("**About & Safety**")
+    st.markdown("**ℹ️ About & Safety**")
     st.markdown("- The app provides educational information and not a medical diagnosis. Always consult a clinician for definitive care.")
 
     st.markdown("---")
-    st.markdown("If you want, paste a sample symptom description into the Chatbot tab and press 'Analyze Symptoms' to try a full workflow.")
+    st.markdown("💡 **Tip:** Paste a sample symptom description into the Chatbot tab and press 'Analyze Symptoms' to try a full workflow.")
  
 def render_footer() -> None:
     """Render a small footer at the bottom of the app."""
