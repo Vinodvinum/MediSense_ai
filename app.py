@@ -212,6 +212,15 @@ st.markdown("""
         padding: 0.55rem 0.95rem;
         background: rgba(255,255,255,0.75);
     }
+    /* stronger custom background to make UI more distinctive */
+    .stApp::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(120deg, rgba(11,76,120,0.04), rgba(27,110,243,0.03));
+        pointer-events: none;
+        z-index: -1;
+    }
 </style>
 """, unsafe_allow_html=True)
 
@@ -354,6 +363,7 @@ def display_predictions(predictions: List[Dict[str, Any]]) -> None:
     
     st.markdown("<div class='section-title'>Top predicted diseases</div>", unsafe_allow_html=True)
     st.markdown("<div class='section-subtitle'>Sorted by confidence score.</div>", unsafe_allow_html=True)
+    st.caption("Example: If 'Influenza' shows 78.2% confidence and severity 'moderate', consider testing and consulting a GP or urgent care depending on symptoms.")
     
     table_data = []
     for i, pred in enumerate(predictions, 1):
@@ -419,8 +429,9 @@ def render_encyclopedia_tab(modules: Dict) -> None:
     
     encyclopedia = modules["encyclopedia"]
     
+    st.markdown("**How to use:** Type a disease, symptom, medication, or first-aid topic. Example: 'diabetes', 'shortness of breath', 'paracetamol'.")
     search_type = st.selectbox("Search for:", ["Disease", "Symptom", "Medication", "First Aid"], key="enc_search_type")
-    search_query = st.text_input("Enter search term...", placeholder="Type disease, symptom, or medication name", key="enc_search")
+    search_query = st.text_input("Enter search term...", placeholder="Example: diabetes, fever, paracetamol", key="enc_search")
     
     if search_query:
         if search_type == "Disease":
@@ -482,6 +493,7 @@ def render_hospital_finder_tab(modules: Dict) -> None:
     
     hospital_finder = modules["hospital_finder"]
     
+    st.markdown("**Tip:** Use 'Emergency Services' to quickly list 24/7 hospitals. Example: select 'Specialty' → 'Cardiology' to find heart care centers.")
     search_type = st.selectbox("Search by:", ["Specialty", "Category", "All Hospitals", "Emergency Services"], key="hosp_search_type")
     
     if search_type == "Specialty":
@@ -541,6 +553,7 @@ def render_lab_reference_tab(modules: Dict) -> None:
     
     lab_reference = modules["lab_reference"]
     
+    st.markdown("**Example:** Select 'Complete Blood Count (CBC)' to see normal ranges and interpretation. Use this to understand common tests before visiting a lab.")
     test_names = lab_reference.get_test_names()
     selected_test = st.selectbox("Select a lab test:", test_names, key="lab_test")
     
@@ -567,6 +580,7 @@ def render_nutrition_tab(modules: Dict) -> None:
     
     nutrition_guide = modules["nutrition_guide"]
     
+    st.markdown("**Quick example:** Select 'Type 2 Diabetes' to view foods to eat/avoid and meal planning tips.")
     conditions = nutrition_guide.get_all_conditions()
     selected_condition = st.selectbox("Select a condition:", conditions, key="nutrition_condition")
     
@@ -630,6 +644,45 @@ def render_about_tab() -> None:
     ---
     **Version:** 2.0.0 | **Status:** Production Ready
     """)
+
+def render_user_guide_tab(modules: Dict) -> None:
+    """Render the user guide tab describing inputs, outputs, and examples for every tab."""
+    st.markdown("<div class='section-title'>📘 User Guide</div>", unsafe_allow_html=True)
+    st.markdown("<div class='section-subtitle'>How to use each tab, accepted inputs, and example workflows.</div>", unsafe_allow_html=True)
+
+    # Chatbot / Symptom Analysis
+    st.markdown("**💬 Chatbot (Symptom Analysis)**")
+    st.markdown("- Input: Free-text description of symptoms. Be specific (include duration, severity, location).")
+    st.markdown("- Example: 'I have a high fever for 2 days, sore throat and body aches.'")
+    st.markdown("- Output: Detected symptoms, predicted conditions (with confidence), emergency alerts, specialist recommendation.")
+
+    # Encyclopedia
+    st.markdown("**📚 Medical Encyclopedia**")
+    st.markdown("- Input: Single-word or short phrase (disease, symptom, medication, or first-aid topic).")
+    st.markdown("- Example queries: 'asthma', 'shortness of breath', 'ibuprofen', 'burn first aid'")
+    st.markdown("- Output: Definitions, symptoms, treatments, prevention, and stepwise first-aid instructions.")
+
+    # Hospital Finder
+    st.markdown("**🏨 Hospital Finder (Mysuru)**")
+    st.markdown("- Input: Choose 'Specialty' or 'Category' from dropdowns; 'Emergency Services' lists 24/7 hospitals.")
+    st.markdown("- Example: Select 'Specialty' → 'Pediatrics' to find children's hospitals and contact details.")
+
+    # Lab Reference
+    st.markdown("**🔬 Lab Reference**")
+    st.markdown("- Input: Select a lab test from the list.")
+    st.markdown("- Example: 'Lipid Panel' shows normal ranges, units, and typical interpretation notes.")
+
+    # Nutrition Guide
+    st.markdown("**🥗 Nutrition Guide**")
+    st.markdown("- Input: Pick a health condition to receive recommended foods and meal planning tips.")
+    st.markdown("- Example: Choose 'Hypertension' to get sodium-reduction tips and heart-healthy foods.")
+
+    # About / Safety
+    st.markdown("**ℹ️ About & Safety**")
+    st.markdown("- The app provides educational information and not a medical diagnosis. Always consult a clinician for definitive care.")
+
+    st.markdown("---")
+    st.markdown("If you want, paste a sample symptom description into the Chatbot tab and press 'Analyze Symptoms' to try a full workflow.")
  
 def render_footer() -> None:
     """Render a small footer at the bottom of the app."""
@@ -639,7 +692,7 @@ def render_footer() -> None:
     )
 
 def main():
-    """Main Streamlit application with 6-tab interface."""
+    """Main Streamlit application with 7-tab interface (includes User Guide)."""
     
     # Initialize modules
     modules = initialize_modules()
@@ -667,12 +720,13 @@ def main():
     render_hero()
     
     # Main tabs
-    tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
+    tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs([
         "💬 Chatbot",
         "📚 Medical Encyclopedia",
         "🏨 Hospital Finder",
         "🔬 Lab Reference",
         "🥗 Nutrition Guide",
+        "📘 User Guide",
         "ℹ️ About"
     ])
     
@@ -768,6 +822,9 @@ def main():
         render_nutrition_tab(modules)
     
     with tab6:
+        render_user_guide_tab(modules)
+
+    with tab7:
         render_about_tab()
         render_footer()
 
