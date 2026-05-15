@@ -1,5 +1,26 @@
 # MediSense AI
 
+MediSense AI is a Streamlit-based healthcare assistant that performs NLP symptom extraction, disease prediction, emergency detection, and provides medical reference content.
+
+Quick start (local):
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+Deploy on Streamlit Community Cloud:
+
+1. Go to https://share.streamlit.io and sign in with GitHub.
+2. Click "New app" and select this repository `Vinodvinum/MediSense_ai`.
+3. Choose the `main` branch and set the main file path to `app.py`.
+4. Set any required secrets (e.g., Hugging Face tokens) under "Advanced settings" if you plan to use transformer models.
+
+The repository includes a GitHub Actions CI workflow at `.github/workflows/ci.yml` that runs tests on push and pull requests.
+# MediSense AI
+
 ![MediSense AI](assets/screenshot.png)
 
 ## 🏥 Overview
