@@ -1,52 +1,77 @@
-# MediSense AI
+# MediSense AI - Healthcare Diagnosis Platform
 
-MediSense AI is a Streamlit-based healthcare assistant that performs NLP symptom extraction, disease prediction, emergency detection, and provides medical reference content.
+🏥 **Comprehensive AI-Powered Healthcare Platform with Classic Indian Design**
 
-Quick start (local):
+[![Streamlit App](https://img.shields.io/badge/Streamlit-App-FF4B4B?logo=streamlit)](https://github.com/Vinodvinum/MediSense_ai)
+[![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-blue)](https://www.python.org)
+[![Tests: 24/24](https://img.shields.io/badge/Tests-24%2F24-green)](tests/)
+[![License MIT](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
+## 🎯 Quick Start
+
+### Run Locally
 ```bash
+git clone https://github.com/Vinodvinum/MediSense_ai.git
+cd "MediSense AI"
+
 python -m venv venv
-venv\Scripts\activate
+.\venv\Scripts\activate  # Windows
+# or: source venv/bin/activate  # macOS/Linux
+
 pip install -r requirements.txt
-copy .env.example .env
 streamlit run app.py
 ```
+**Opens at:** `http://localhost:8501`
 
-For optional DeepSeek chatbot triage, put your key in the local `.env` file as `DEEPSEEK_API_KEY=...`. Do not commit real API keys.
-
-Deploy on Streamlit Community Cloud:
-
-1. Go to https://share.streamlit.io and sign in with GitHub.
-2. Click "New app" and select this repository `Vinodvinum/MediSense_ai`.
-3. Choose the `main` branch and set the main file path to `app.py`.
-4. Set any required secrets (e.g., Hugging Face tokens) under "Advanced settings" if you plan to use transformer models.
-
-The repository includes a GitHub Actions CI workflow at `.github/workflows/ci.yml` that runs tests on push and pull requests.
-# MediSense AI
-
-![MediSense AI](assets/screenshot.png)
-
-## 🏥 Overview
-
-**MediSense AI** is a production-quality healthcare diagnosis assistant powered by AI and natural language processing. It helps users identify potential diseases based on their symptoms, detects emergency conditions, recommends appropriate medical specialists, and provides practical precautions.
-
-Built with **Python**, **Streamlit**, and **SpaCy NLP**, this application provides an intuitive interface for symptom analysis and disease prediction.
-
-### ⚠️ Medical Disclaimer
-
-This application is for **educational purposes only** and does **not** provide professional medical advice, diagnosis, or treatment. Always consult with a qualified healthcare professional for medical concerns. The predictions should not replace professional medical consultation.
+### Deploy on Streamlit Cloud
+1. Go to https://share.streamlit.io
+2. Click "New app" → Select repo → `main` branch → `app.py`
+3. Click "Deploy" ✅
 
 ---
 
 ## ✨ Features
 
-- 🔍 **Symptom Extraction**: Natural language processing to extract symptoms from user input
-- 🎯 **Disease Prediction**: AI-powered disease prediction with confidence scores
-- 🚨 **Emergency Detection**: Identifies critical symptoms requiring immediate medical attention
-- 👨‍⚕️ **Specialist Recommendation**: Recommends appropriate medical specialists based on predictions
-- 💊 **Precautions & Care**: Provides practical care recommendations and precautions
-- 📊 **Visual Analytics**: Interactive charts and tables for easy understanding
-- 🎨 **Clean UI**: User-friendly Streamlit interface with professional design
+- 💬 **AI Chatbot** - Symptom analysis & disease prediction
+- 📚 **Medical Encyclopedia** - Diseases, symptoms, medications, first aid
+- 🏨 **Hospital Finder** - Search hospitals in Mysuru by specialty
+- 🔬 **Lab Reference** - Common tests with normal ranges
+- 🥗 **Nutrition Guide** - Personalized diet recommendations
+- 📘 **User Guide** - Complete usage instructions
+- 🎨 **Indian Design** - Saffron, white, green & gold colors
+
+---
+
+## 🎨 Design System
+
+**Classic Indian Heritage Colors:**
+- Saffron (#FF9933) | White | Green (#138808) | Gold (#D4AF37)
+
+---
+
+## 📖 Full Documentation
+
+**For detailed usage, deployment, and troubleshooting:**
+→ See [README_DEPLOYMENT.md](README_DEPLOYMENT.md)
+
+---
+
+## 🧪 Testing
+
+```bash
+python -m pytest tests/ -v  # 24 tests pass ✅
+```
+
+---
+
+## ⚠️ Medical Disclaimer
+
+**Educational purposes only.** NOT a substitute for professional medical advice.  
+Always consult qualified healthcare professionals for medical concerns.
+
+---
+
+**Built by Manoj SM** | [GitHub](https://github.com/Vinodvinum) | [Repository](https://github.com/Vinodvinum/MediSense_ai)
 
 ---
 
