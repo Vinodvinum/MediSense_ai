@@ -1,50 +1,90 @@
 {
   "Flu": {
-    "symptoms": ["fever", "cough", "headache", "body pain", "fatigue", "chills"],
+    "symptoms": ["fever", "high fever", "cough", "sore throat", "headache", "body pain", "muscle pain", "fatigue", "chills"],
     "severity": "moderate"
   },
   "Common Cold": {
-    "symptoms": ["cough", "sneezing", "runny nose", "sore throat", "fatigue"],
+    "symptoms": ["cough", "sneezing", "runny nose", "nasal congestion", "sore throat", "fatigue"],
     "severity": "mild"
   },
   "COVID-19": {
-    "symptoms": ["fever", "cough", "loss of taste", "loss of smell", "fatigue", "shortness of breath"],
+    "symptoms": ["fever", "high fever", "dry cough", "cough", "loss of taste", "loss of smell", "fatigue", "shortness of breath", "difficulty breathing"],
     "severity": "high"
   },
   "Dengue": {
-    "symptoms": ["fever", "joint pain", "rash", "headache", "muscle pain", "chills"],
+    "symptoms": ["high fever", "fever", "joint pain", "rash", "headache", "muscle pain", "body pain", "chills", "nausea", "bruising"],
+    "severity": "high"
+  },
+  "Malaria": {
+    "symptoms": ["high fever", "fever", "chills", "sweating", "headache", "muscle pain", "nausea", "vomiting", "fatigue"],
+    "severity": "high"
+  },
+  "Typhoid Fever": {
+    "symptoms": ["high fever", "fever", "abdominal pain", "headache", "fatigue", "loss of appetite", "diarrhea", "constipation"],
     "severity": "high"
   },
   "Migraine": {
-    "symptoms": ["headache", "nausea", "vomiting", "light sensitivity", "fatigue"],
+    "symptoms": ["headache", "severe headache", "nausea", "vomiting", "light sensitivity", "blurred vision", "fatigue"],
     "severity": "moderate"
   },
   "Bronchitis": {
-    "symptoms": ["cough", "chest pain", "fatigue", "shortness of breath", "fever"],
+    "symptoms": ["productive cough", "cough", "chest pain", "chest tightness", "fatigue", "shortness of breath", "fever", "wheezing"],
     "severity": "moderate"
   },
   "Pneumonia": {
-    "symptoms": ["fever", "cough", "chest pain", "shortness of breath", "fatigue"],
+    "symptoms": ["fever", "high fever", "cough", "productive cough", "chest pain", "shortness of breath", "difficulty breathing", "fatigue", "chills"],
     "severity": "high"
   },
   "Allergies": {
-    "symptoms": ["sneezing", "runny nose", "itchy eyes", "rash", "cough"],
+    "symptoms": ["sneezing", "runny nose", "itchy eyes", "watery eyes", "rash", "hives", "cough", "nasal congestion"],
     "severity": "mild"
   },
   "Asthma": {
-    "symptoms": ["shortness of breath", "chest pain", "cough", "wheezing", "fatigue"],
+    "symptoms": ["shortness of breath", "difficulty breathing", "chest tightness", "chest pain", "cough", "wheezing", "fatigue"],
     "severity": "moderate"
   },
   "Gastroenteritis": {
-    "symptoms": ["nausea", "vomiting", "diarrhea", "abdominal pain", "fever"],
+    "symptoms": ["nausea", "vomiting", "diarrhea", "abdominal pain", "abdominal cramps", "fever", "dehydration"],
     "severity": "moderate"
   },
+  "Urinary Tract Infection": {
+    "symptoms": ["painful urination", "frequent urination", "blood in urine", "abdominal pain", "fever", "reduced urination"],
+    "severity": "moderate"
+  },
+  "Sinusitis": {
+    "symptoms": ["headache", "facial pain", "nasal congestion", "runny nose", "sore throat", "cough", "fever"],
+    "severity": "mild"
+  },
+  "GERD": {
+    "symptoms": ["heartburn", "chest pain", "sore throat", "cough", "nausea", "bloating"],
+    "severity": "mild"
+  },
+  "Appendicitis": {
+    "symptoms": ["abdominal pain", "severe abdominal pain", "nausea", "vomiting", "fever", "loss of appetite"],
+    "severity": "high"
+  },
   "Hypertension": {
-    "symptoms": ["headache", "dizziness", "chest pain", "fatigue", "nausea"],
+    "symptoms": ["headache", "dizziness", "chest pain", "fatigue", "nausea", "high blood pressure", "blurred vision"],
     "severity": "high"
   },
   "Diabetes": {
-    "symptoms": ["fatigue", "thirst", "frequent urination", "headache", "blurred vision"],
+    "symptoms": ["fatigue", "thirst", "frequent urination", "excessive hunger", "weight loss", "headache", "blurred vision"],
+    "severity": "high"
+  },
+  "Heart Attack": {
+    "symptoms": ["chest pain", "shortness of breath", "sweating", "nausea", "dizziness", "palpitations", "fatigue"],
+    "severity": "high"
+  },
+  "Stroke": {
+    "symptoms": ["weakness on one side", "slurred speech", "confusion", "loss of balance", "blurred vision", "severe headache", "sudden paralysis"],
+    "severity": "high"
+  },
+  "Anemia": {
+    "symptoms": ["fatigue", "weakness", "dizziness", "shortness of breath", "palpitations", "headache"],
+    "severity": "moderate"
+  },
+  "Anaphylaxis": {
+    "symptoms": ["facial swelling", "hives", "difficulty breathing", "shortness of breath", "blue lips", "dizziness", "rapid heartbeat"],
     "severity": "high"
   }
 }

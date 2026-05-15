@@ -7,7 +7,8 @@ from pathlib import Path
 import json
 
 from src.config import DISEASE_DB_PATH, MIN_CONFIDENCE_THRESHOLD, TOP_DISEASES_COUNT
-from src.utils import load_json_file, safe_divide
+from src.symptom_catalog import canonicalize_symptom
+from src.utils import calculate_similarity, load_json_file, safe_divide
 
 
 class DiseaseEngine:
@@ -53,8 +54,8 @@ class DiseaseEngine:
         if not symptoms or not self.disease_db:
             return []
         
-        # Normalize symptoms
-        symptoms_lower = [s.lower().strip() for s in symptoms]
+        # Normalize symptoms and aliases like dyspnea -> shortness of breath.
+        symptoms_lower = [canonicalize_symptom(s) for s in symptoms if canonicalize_symptom(s)]
         
         # Calculate confidence scores for each disease
         scores = {}
@@ -63,21 +64,21 @@ class DiseaseEngine:
             if not disease_symptoms:
                 continue
             
-            # Count matching symptoms
-            matched_symptoms = sum(
-                1 for symptom in symptoms_lower
-                if symptom in [s.lower() for s in disease_symptoms]
-            )
+            matched_terms = []
+            for disease_symptom in disease_symptoms:
+                if any(self._symptom_matches(symptom, disease_symptom) for symptom in symptoms_lower):
+                    matched_terms.append(disease_symptom)
             
             # Calculate confidence score
-            confidence = safe_divide(matched_symptoms, len(disease_symptoms)) * 100
+            confidence = safe_divide(len(matched_terms), len(disease_symptoms)) * 100
             
             if confidence >= MIN_CONFIDENCE_THRESHOLD:
                 scores[disease] = {
                     "confidence": round(confidence, 2),
-                    "matched_symptoms": matched_symptoms,
+                    "matched_symptoms": len(matched_terms),
                     "total_symptoms": len(disease_symptoms),
-                    "severity": disease_info.get("severity", "unknown")
+                    "severity": disease_info.get("severity", "unknown"),
+                    "matched_terms": matched_terms
                 }
         
         # Sort by confidence score (descending)
@@ -95,10 +96,27 @@ class DiseaseEngine:
                 "confidence": score_info["confidence"],
                 "matched_symptoms": score_info["matched_symptoms"],
                 "total_symptoms": score_info["total_symptoms"],
-                "severity": score_info["severity"]
+                "severity": score_info["severity"],
+                "matched_terms": score_info["matched_terms"]
             })
         
         return results
+
+    def _symptom_matches(self, user_symptom: str, disease_symptom: str) -> bool:
+        """Match exact symptoms, aliases, and close symptom phrases."""
+        user_normalized = canonicalize_symptom(user_symptom)
+        disease_normalized = canonicalize_symptom(disease_symptom)
+
+        if not user_normalized or not disease_normalized:
+            return False
+
+        if user_normalized == disease_normalized:
+            return True
+
+        if user_normalized in disease_normalized or disease_normalized in user_normalized:
+            return True
+
+        return calculate_similarity(user_normalized, disease_normalized) >= 0.5
     
     def get_disease_info(self, disease_name: str) -> Dict[str, Any]:
         """
@@ -147,17 +165,21 @@ class DiseaseEngine:
         if not disease_symptoms:
             return 0.0
         
-        symptoms_lower = [s.lower() for s in symptoms]
-        disease_symptoms_lower = [s.lower() for s in disease_symptoms]
+        symptoms_lower = [canonicalize_symptom(s) for s in symptoms]
+        disease_symptoms_lower = [canonicalize_symptom(s) for s in disease_symptoms]
         
         # Count exact matches
-        exact_matches = sum(1 for s in symptoms_lower if s in disease_symptoms_lower)
+        exact_matches = sum(
+            1 for s in symptoms_lower
+            if any(self._symptom_matches(s, disease_symptom) for disease_symptom in disease_symptoms_lower)
+        )
         
         # Count partial matches (symptom words contained in disease symptoms)
         partial_matches = sum(
             1 for s in symptoms_lower
-            if any(s in ds for ds in disease_symptoms_lower)
+            if any(s in ds or ds in s for ds in disease_symptoms_lower)
         ) - exact_matches
+        partial_matches = max(0, partial_matches)
         
         # Weighted scoring
         score = (exact_matches * 1.0 + partial_matches * 0.5) / len(disease_symptoms)

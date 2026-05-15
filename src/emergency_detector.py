@@ -86,7 +86,14 @@ class EmergencyDetector:
             "fainting",
             "severe bleeding",
             "difficulty breathing",
-            "sudden paralysis"
+            "respiratory distress",
+            "blue lips",
+            "sudden paralysis",
+            "weakness on one side",
+            "slurred speech",
+            "seizure",
+            "anaphylaxis",
+            "suicidal thoughts"
         }
         
         # Check if any severe symptoms are present
@@ -114,9 +121,9 @@ class EmergencyDetector:
         emergency_symp = self.get_emergency_symptoms(symptoms)
         
         if level == "severe":
-            return f"🚨 **SEVERE EMERGENCY ALERT**: Detected critical symptoms ({', '.join(emergency_symp[:2])}). **SEEK IMMEDIATE MEDICAL ATTENTION - CALL 911 OR YOUR LOCAL EMERGENCY NUMBER**"
+            return f"**Severe emergency alert:** Detected critical symptoms ({', '.join(emergency_symp[:2])}). Seek immediate medical attention and call your local emergency number."
         else:
-            return f"⚠️ **MODERATE EMERGENCY ALERT**: Detected emergency symptoms ({', '.join(emergency_symp[:2])}). Please seek medical attention soon."
+            return f"**Urgent care alert:** Detected emergency symptoms ({', '.join(emergency_symp[:2])}). Please seek medical attention soon."
     
     def get_guidance(self, symptoms: List[str]) -> str:
         """

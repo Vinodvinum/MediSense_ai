@@ -3,9 +3,8 @@ NLP Extractor for symptom extraction from user input.
 Uses spaCy for basic NLP and supports medical NER models.
 """
 
-import os
 import re
-from typing import Any, List
+from typing import List
 
 try:
     import spacy
@@ -13,13 +12,12 @@ try:
 except ImportError:
     SPACY_AVAILABLE = False
 
-try:
-    from transformers import pipeline
-    TRANSFORMERS_AVAILABLE = True
-except ImportError:
-    TRANSFORMERS_AVAILABLE = False
-
 from src.config import NLP_MODEL, USE_MEDICAL_NER, MEDICAL_NER_MODEL
+from src.symptom_catalog import (
+    all_symptom_terms,
+    canonicalize_symptom,
+    canonicalize_symptoms,
+)
 
 
 class NLPExtractor:
@@ -41,16 +39,8 @@ class NLPExtractor:
         self.model_name = NLP_MODEL
         self._load_model()
         
-        # Common symptom keywords for fallback extraction
-        self.symptom_keywords = {
-            "fever", "cough", "headache", "body pain", "fatigue", "chills",
-            "sneezing", "runny nose", "sore throat", "loss of taste", "loss of smell",
-            "joint pain", "rash", "nausea", "vomiting", "light sensitivity",
-            "chest pain", "shortness of breath", "wheezing", "diarrhea", "abdominal pain",
-            "dizziness", "blurred vision", "frequent urination", "thirst",
-            "unconsciousness", "fainting", "confusion", "severe bleeding",
-            "muscle pain", "itchy eyes", "congestion"
-        }
+        # Common symptoms, medical terms, and aliases for fallback extraction.
+        self.symptom_keywords = all_symptom_terms()
     
     def _load_model(self) -> None:
         """Load spaCy model for NLP processing."""
@@ -95,7 +85,9 @@ class NLPExtractor:
 
     def _load_transformer_medical_model(self) -> bool:
         """Load a real Hugging Face medical NER model when available."""
-        if not TRANSFORMERS_AVAILABLE:
+        try:
+            from transformers import pipeline
+        except ImportError:
             return False
 
         try:
@@ -126,15 +118,18 @@ class NLPExtractor:
             return []
         
         text_lower = text.lower()
+        symptoms: List[str] = []
         
-        # First, try NLP-based extraction if model is available
+        # First, try NLP-based extraction if model is available.
         if self.nlp is not None:
-            symptoms = self._extract_with_nlp(text)
-            if symptoms:
-                return symptoms
+            symptoms.extend(self._extract_with_nlp(text))
         
-        # Fallback to keyword-based extraction
-        return self._extract_with_keywords(text_lower)
+        # Always merge deterministic keyword extraction so medical aliases like
+        # dyspnea, hyperpyrexia, and myalgia are detected consistently.
+        symptoms.extend(self._extract_with_keywords(text_lower))
+        symptoms.extend(self._detect_temperature_symptoms(text_lower))
+
+        return canonicalize_symptoms(symptoms)
     
     def _extract_with_nlp(self, text: str) -> List[str]:
         """
@@ -156,14 +151,14 @@ class NLPExtractor:
             # Extract named entities for medical terms
             for ent in doc.ents:
                 if ent.label_ in ["SYMPTOM", "DISEASE", "MEDICATION"]:
-                    symptom = ent.text.lower().strip()
+                    symptom = canonicalize_symptom(ent.text)
                     if symptom and symptom not in symptoms:
                         symptoms.append(symptom)
             
             # If no entities found, use noun chunks as fallback
             if not symptoms:
                 for chunk in doc.noun_chunks:
-                    noun = chunk.text.lower().strip()
+                    noun = canonicalize_symptom(chunk.text)
                     if self._is_symptom_like(noun):
                         if noun not in symptoms:
                             symptoms.append(noun)
@@ -195,7 +190,7 @@ class NLPExtractor:
             for entity in entities:
                 label = str(entity.get("entity_group") or entity.get("entity") or "").upper()
                 value = str(entity.get("word") or entity.get("text") or "").strip()
-                normalized = self.preprocess_text(value)
+                normalized = canonicalize_symptom(value)
 
                 if not normalized:
                     continue
@@ -221,21 +216,52 @@ class NLPExtractor:
         """
         symptoms = []
         
-        for keyword in self.symptom_keywords:
-            if keyword in text:
-                symptoms.append(keyword)
+        for keyword in sorted(self.symptom_keywords, key=len, reverse=True):
+            keyword_pattern = r'\b' + re.escape(keyword).replace(r'\ ', r'\s+') + r'\b'
+            if re.search(keyword_pattern, text):
+                symptoms.append(canonicalize_symptom(keyword))
         
         # Also check for variations with spaces/punctuation
-        text_words = re.findall(r'\w+', text.lower())
         for keyword in self.symptom_keywords:
             keyword_words = keyword.split()
             if len(keyword_words) > 1:
                 # Check for multi-word symptoms
                 phrase_pattern = r'\b' + r'\s+'.join(keyword_words) + r'\b'
                 if re.search(phrase_pattern, text):
-                    if keyword not in symptoms:
-                        symptoms.append(keyword)
+                    canonical = canonicalize_symptom(keyword)
+                    if canonical not in symptoms:
+                        symptoms.append(canonical)
         
+        return canonicalize_symptoms(symptoms)
+
+    def _detect_temperature_symptoms(self, text: str) -> List[str]:
+        """Detect fever severity from explicit temperature values."""
+        symptoms = []
+        text = text.replace(chr(176), " ")
+        patterns = [
+            r'\b(?:temperature|temp|fever)\D{0,16}(\d{2,3}(?:\.\d+)?)\s*(?:degrees?|deg)?\s*(f|c|fahrenheit|celsius)?\b',
+            r'\b(\d{2,3}(?:\.\d+)?)\s*(?:degrees?|deg)?\s*(f|c|fahrenheit|celsius)\b',
+        ]
+
+        for pattern in patterns:
+            for value, unit in re.findall(pattern, text):
+                try:
+                    temperature = float(value)
+                except ValueError:
+                    continue
+
+                unit = unit.lower()
+                if unit.startswith("c"):
+                    if temperature >= 39.4:
+                        symptoms.append("high fever")
+                    elif temperature >= 38:
+                        symptoms.append("fever")
+                else:
+                    if temperature >= 103:
+                        symptoms.append("high fever")
+                    elif temperature >= 100.4:
+                        symptoms.append("fever")
+
         return symptoms
     
     def _is_symptom_like(self, text: str) -> bool:
@@ -249,13 +275,16 @@ class NLPExtractor:
             True if the text appears to be a symptom
         """
         # Check if it matches known symptoms
-        if text in self.symptom_keywords:
+        canonical = canonicalize_symptom(text)
+        if canonical in self.symptom_keywords or canonicalize_symptom(canonical) != text:
             return True
         
         # Check for common symptom patterns
         symptom_patterns = [
             r'pain', r'ache', r'fever', r'sore', r'swelling',
-            r'itchy', r'burning', r'fatigue', r'weakness', r'rash'
+            r'itchy', r'burning', r'fatigue', r'weakness', r'rash',
+            r'bleeding', r'breath', r'nausea', r'vomit', r'diarrhea',
+            r'dizzy', r'numb', r'palpitation', r'urination'
         ]
         
         for pattern in symptom_patterns:
@@ -291,4 +320,9 @@ class NLPExtractor:
             List of matching symptoms
         """
         partial_lower = partial_symptom.lower().strip()
-        return [s for s in self.symptom_keywords if s.startswith(partial_lower)]
+        suggestions = [
+            canonicalize_symptom(s)
+            for s in self.symptom_keywords
+            if s.startswith(partial_lower) or canonicalize_symptom(s).startswith(partial_lower)
+        ]
+        return sorted(set(suggestions))

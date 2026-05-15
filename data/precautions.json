@@ -3,85 +3,155 @@
     "Drink plenty of fluids",
     "Get adequate rest",
     "Monitor your fever",
-    "Use fever-reducing medication if recommended",
+    "Use fever-reducing medicine only as recommended",
     "Avoid close contact with others",
-    "Practice good hygiene"
+    "Practice hand hygiene"
   ],
   "Common Cold": [
     "Stay hydrated",
     "Get rest",
     "Use saline nasal drops",
-    "Gargle with salt water",
-    "Consume vitamin C rich foods"
+    "Gargle with warm salt water",
+    "Avoid smoke and dust exposure"
   ],
   "COVID-19": [
-    "Isolate yourself immediately",
-    "Contact a healthcare provider",
-    "Monitor oxygen levels if possible",
+    "Use a mask and limit close contact",
+    "Contact a healthcare provider if symptoms worsen",
+    "Monitor oxygen levels if available",
     "Stay hydrated",
     "Do not self-medicate with antibiotics"
   ],
   "Dengue": [
-    "Stay hydrated with electrolytes",
-    "Avoid self-medication, especially aspirin",
-    "Monitor platelet count",
-    "Get complete bed rest",
-    "Consult a doctor immediately"
+    "Stay hydrated with oral rehydration solution",
+    "Avoid aspirin and ibuprofen unless a clinician recommends them",
+    "Monitor warning signs such as bleeding, severe abdominal pain, or persistent vomiting",
+    "Get medical evaluation and platelet monitoring if advised",
+    "Rest and avoid strenuous activity"
+  ],
+  "Malaria": [
+    "Seek medical testing promptly for fever with chills or travel exposure",
+    "Drink fluids and rest",
+    "Use only clinician-prescribed antimalarial treatment",
+    "Watch for confusion, severe weakness, jaundice, or breathing difficulty",
+    "Use mosquito prevention measures"
+  ],
+  "Typhoid Fever": [
+    "Seek medical testing for persistent high fever",
+    "Drink safe water and oral rehydration fluids",
+    "Eat light, hygienic food",
+    "Avoid self-starting antibiotics",
+    "Wash hands frequently"
   ],
   "Migraine": [
     "Rest in a dark, quiet room",
     "Stay hydrated",
-    "Apply cold compress to head",
-    "Avoid triggering foods and stress",
-    "Consider prescribed medications"
+    "Apply a cold compress",
+    "Avoid known triggers",
+    "Discuss preventive treatment if attacks are frequent"
   ],
   "Bronchitis": [
-    "Get adequate rest",
-    "Stay hydrated",
-    "Use a humidifier",
-    "Avoid irritants and smoke",
-    "Consult a doctor for prescribed medication"
+    "Rest and drink warm fluids",
+    "Avoid smoke, dust, and strong odors",
+    "Use a humidifier if helpful",
+    "Seek care if breathing worsens or fever persists",
+    "Take prescribed medicine as directed"
   ],
   "Pneumonia": [
-    "Seek immediate medical attention",
-    "Stay in bed",
-    "Keep yourself warm",
-    "Drink warm fluids",
-    "Take prescribed antibiotics as directed"
+    "Seek medical attention promptly",
+    "Rest and stay hydrated",
+    "Monitor breathing and oxygen saturation if available",
+    "Complete prescribed treatment",
+    "Go to urgent care for chest pain, blue lips, confusion, or severe breathlessness"
   ],
   "Allergies": [
     "Identify and avoid allergens",
     "Keep surroundings clean",
-    "Use prescribed antihistamines",
-    "Take cold baths with mild soap",
-    "Consult a dermatologist"
+    "Use prescribed antihistamines or nasal sprays as directed",
+    "Seek urgent help for facial swelling or breathing difficulty",
+    "Consult a specialist for recurring symptoms"
   ],
   "Asthma": [
     "Use your inhaler as prescribed",
     "Avoid known triggers",
-    "Monitor your breathing",
-    "Stay in a clean environment",
-    "Seek immediate help if severe"
+    "Monitor breathing and peak flow if advised",
+    "Keep rescue medicine accessible",
+    "Seek immediate help for severe shortness of breath"
   ],
   "Gastroenteritis": [
-    "Stay hydrated with oral rehydration solutions",
+    "Use oral rehydration solution",
     "Eat bland, easy-to-digest foods",
-    "Avoid dairy and fatty foods",
-    "Get complete rest",
-    "Consult a doctor if symptoms persist"
+    "Avoid dairy, alcohol, and fatty foods temporarily",
+    "Seek care for blood in stool, severe dehydration, or persistent vomiting",
+    "Wash hands and avoid preparing food for others while ill"
+  ],
+  "Urinary Tract Infection": [
+    "Drink water unless restricted by your clinician",
+    "Seek medical testing for burning urination or blood in urine",
+    "Do not delay care if fever or back pain develops",
+    "Complete prescribed antibiotics if given",
+    "Avoid irritants such as excess caffeine during symptoms"
+  ],
+  "Sinusitis": [
+    "Use steam inhalation or saline rinses if comfortable",
+    "Stay hydrated",
+    "Avoid smoke and dust",
+    "Seek care for high fever, facial swelling, or severe headache",
+    "Do not overuse nasal decongestant sprays"
+  ],
+  "GERD": [
+    "Eat smaller meals",
+    "Avoid lying down soon after eating",
+    "Limit spicy, acidic, or fatty foods if they trigger symptoms",
+    "Seek urgent care if chest pain is severe or associated with breathlessness",
+    "Discuss persistent reflux with a clinician"
+  ],
+  "Appendicitis": [
+    "Seek urgent medical evaluation for worsening right lower abdominal pain",
+    "Avoid eating or drinking if surgery may be needed",
+    "Do not take laxatives for suspected appendicitis",
+    "Go to emergency care for fever, vomiting, or severe pain",
+    "Do not delay assessment"
   ],
   "Hypertension": [
     "Reduce salt intake",
-    "Exercise regularly",
-    "Maintain a healthy diet",
-    "Manage stress through meditation",
-    "Take prescribed medications consistently"
+    "Measure blood pressure regularly",
+    "Exercise as advised by your clinician",
+    "Manage stress and sleep",
+    "Take prescribed medication consistently"
   ],
   "Diabetes": [
-    "Monitor blood sugar levels regularly",
-    "Follow a balanced diet",
-    "Exercise at least 30 minutes daily",
-    "Take medications as prescribed",
-    "Consult your endocrinologist regularly"
+    "Monitor blood sugar as advised",
+    "Follow a balanced meal plan",
+    "Exercise regularly if safe",
+    "Take medication as prescribed",
+    "Seek care for confusion, vomiting, dehydration, or very high glucose readings"
+  ],
+  "Heart Attack": [
+    "Call emergency services immediately for crushing chest pain, breathlessness, sweating, or fainting",
+    "Do not drive yourself to the hospital",
+    "Rest while waiting for help",
+    "Follow emergency operator instructions",
+    "Tell responders about medications and allergies"
+  ],
+  "Stroke": [
+    "Call emergency services immediately for face droop, arm weakness, slurred speech, confusion, or sudden paralysis",
+    "Note the time symptoms started",
+    "Do not give food or drink",
+    "Keep the person safe and seated or lying down",
+    "Do not delay for symptoms to improve"
+  ],
+  "Anemia": [
+    "Schedule medical evaluation for persistent fatigue, dizziness, or breathlessness",
+    "Ask about blood tests such as CBC and ferritin",
+    "Eat iron-rich foods if appropriate",
+    "Do not start iron supplements without guidance if the cause is unknown",
+    "Seek urgent help for chest pain or fainting"
+  ],
+  "Anaphylaxis": [
+    "Call emergency services immediately",
+    "Use prescribed epinephrine auto-injector if available",
+    "Lie down with legs elevated unless breathing is difficult",
+    "Avoid the suspected allergen",
+    "Seek emergency care even if symptoms improve"
   ]
 }

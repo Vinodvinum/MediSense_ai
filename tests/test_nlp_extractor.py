@@ -98,5 +98,23 @@ def test_extract_symptoms_case_insensitive(nlp_extractor):
     assert symptoms1 == symptoms2
 
 
+def test_extract_medical_aliases(nlp_extractor):
+    """Test extraction of medical terminology aliases."""
+    text = "Patient reports hyperpyrexia, dyspnea, and myalgia."
+    symptoms = nlp_extractor.extract_symptoms(text)
+
+    assert "high fever" in symptoms
+    assert "shortness of breath" in symptoms
+    assert "muscle pain" in symptoms
+
+
+def test_extract_numeric_high_fever(nlp_extractor):
+    """Test high fever detection from temperature values."""
+    symptoms = nlp_extractor.extract_symptoms("My temperature is 103 F with chills.")
+
+    assert "high fever" in symptoms
+    assert "chills" in symptoms
+
+
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])

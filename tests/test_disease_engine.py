@@ -135,5 +135,13 @@ def test_predict_diseases_case_insensitive(disease_engine):
         assert predictions1[0]["disease"] == predictions2[0]["disease"]
 
 
+def test_predict_diseases_medical_aliases(disease_engine):
+    """Test prediction with medical-term symptoms."""
+    predictions = disease_engine.predict_diseases(["hyperpyrexia", "dyspnea", "myalgia"])
+
+    assert len(predictions) > 0
+    assert any(prediction["matched_symptoms"] > 0 for prediction in predictions)
+
+
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])
