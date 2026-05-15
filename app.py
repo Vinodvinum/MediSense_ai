@@ -42,22 +42,23 @@ st.set_page_config(
 st.markdown("""
 <style>
     :root {
-        --bg: #f7f9fc;
-        --ink: #111827;
-        --muted: #5b6472;
-        --primary: #0f766e;
-        --primary-deep: #115e59;
-        --blue: #2563eb;
-        --amber: #b45309;
-        --red: #b91c1c;
-        --card: #ffffff;
-        --border: #d8dee8;
-        --soft: #eef4f7;
-        --shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
+        /* Classic Indian Design Colors */
+        --saffron: #FF9933;
+        --white: #FFFFFF;
+        --green: #138808;
+        --gold: #D4AF37;
+        --deep-saffron: #E07E1C;
+        --deep-green: #0B5C06;
+        --cream: #F5F1E8;
+        --ink: #1A1A1A;
+        --muted: #666666;
+        --card: #FFFBF5;
+        --border: #E8D7C6;
+        --shadow: 0 8px 24px rgba(26, 26, 26, 0.12);
     }
 
     .stApp {
-        background: var(--bg);
+        background: linear-gradient(135deg, #F5F1E8 0%, #FFFBF5 50%, #F9F6F1 100%);
         color: var(--ink);
     }
 
@@ -67,26 +68,30 @@ st.markdown("""
     }
 
     .hero {
-        background: var(--card);
-        border: 1px solid var(--border);
+        background: linear-gradient(135deg, #FF9933 0%, #E07E1C 100%);
+        border: 2px solid #D4AF37;
         box-shadow: var(--shadow);
-        border-radius: 8px;
+        border-radius: 12px;
         padding: 1.25rem 1.35rem;
         margin-bottom: 1rem;
+        color: #FFFFFF;
     }
 
     .hero h1 {
         margin: 0;
         font-size: 2.1rem;
         line-height: 1.12;
-        color: var(--ink);
+        color: #FFFFFF;
         letter-spacing: 0;
+        font-weight: 900;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
     }
 
     .hero p {
         margin: 0.45rem 0 0;
-        color: var(--muted);
+        color: #FFFBF5;
         font-size: 1rem;
+        font-weight: 500;
     }
 
     .hero-pill-row {
@@ -97,13 +102,14 @@ st.markdown("""
     }
 
     .hero-pill {
-        background: #eff6ff;
-        color: #1d4ed8;
-        border: 1px solid #bfdbfe;
-        border-radius: 8px;
+        background: #FFFFFF;
+        color: #FF9933;
+        border: 2px solid #D4AF37;
+        border-radius: 20px;
         padding: 0.42rem 0.75rem;
         font-size: 0.88rem;
         font-weight: 600;
+        box-shadow: 0 2px 8px rgba(212, 175, 55, 0.15);
     }
 
     .surface-card {
@@ -131,10 +137,10 @@ st.markdown("""
 
     .metric-card {
         background: var(--card);
-        border: 1px solid var(--border);
+        border: 2px solid #D4AF37;
         border-radius: 8px;
         padding: 1rem 1.1rem;
-        box-shadow: var(--shadow);
+        box-shadow: 0 4px 12px rgba(212, 175, 55, 0.15);
         height: 100%;
     }
 
@@ -161,10 +167,11 @@ st.markdown("""
 
     .result-card {
         background: var(--card);
-        border: 1px solid var(--border);
+        border-left: 4px solid #FF9933;
         border-radius: 8px;
         padding: 1rem 1.1rem;
         margin-bottom: 0.75rem;
+        box-shadow: 0 2px 8px rgba(255, 153, 51, 0.1);
     }
 
     .symptom-chip {
@@ -209,13 +216,14 @@ st.markdown("""
     }
 
     .emergency-alert {
-        background-color: #fef2f2;
-        color: #991b1b;
-        border: 1px solid #fecaca;
+        background-color: #FEE2E2;
+        color: #B91C1C;
+        border: 2px solid #FF9933;
         padding: 1rem;
         border-radius: 8px;
         font-weight: bold;
         margin: 1rem 0;
+        box-shadow: 0 4px 12px rgba(255, 153, 51, 0.2);
     }
 
     .warning-alert {
@@ -229,17 +237,18 @@ st.markdown("""
 
     div[data-testid="stButton"] > button {
         border-radius: 8px;
-        border: 1px solid var(--primary-deep);
-        background: var(--primary);
+        border: 2px solid #D4AF37;
+        background: linear-gradient(135deg, #FF9933 0%, #E07E1C 100%);
         color: white;
         padding: 0.65rem 1rem;
         font-weight: 700;
-        box-shadow: none;
+        box-shadow: 0 4px 12px rgba(255, 153, 51, 0.3);
     }
 
     div[data-testid="stButton"] > button:hover {
-        background: var(--primary-deep);
-        border-color: var(--primary-deep);
+        background: linear-gradient(135deg, #E07E1C 0%, #D66F1C 100%);
+        border-color: #FFD700;
+        box-shadow: 0 6px 16px rgba(255, 153, 51, 0.4);
     }
 
     div[data-testid="stTextArea"] textarea {
