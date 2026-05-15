@@ -1,0 +1,90 @@
+{
+  "lab_tests": {
+    "blood_glucose": {
+      "name": "Blood Glucose (Fasting)",
+      "normal_range": "70-100 mg/dL (fasting)",
+      "normal_range_postprandial": "Less than 140 mg/dL (2 hours after meal)",
+      "unit": "mg/dL",
+      "description": "Measures blood sugar level.",
+      "preparation": "Fasting for 8-12 hours required",
+      "interpretation": {
+        "low": "Hypoglycemia: <70 mg/dL",
+        "normal": "Normal: 70-100 mg/dL",
+        "high": "Hyperglycemia or Diabetes: >126 mg/dL (fasting)"
+      }
+    },
+    "hemoglobin": {
+      "name": "Hemoglobin",
+      "normal_range_male": "13.5-17.5 g/dL",
+      "normal_range_female": "12.0-15.5 g/dL",
+      "unit": "g/dL",
+      "description": "Measures oxygen-carrying protein in red blood cells.",
+      "preparation": "No preparation needed",
+      "interpretation": {
+        "low": "Anemia: Low hemoglobin",
+        "normal": "Normal hemoglobin levels",
+        "high": "Polycythemia: High hemoglobin"
+      }
+    },
+    "cholesterol_total": {
+      "name": "Total Cholesterol",
+      "normal_range": "Less than 200 mg/dL",
+      "unit": "mg/dL",
+      "description": "Measures total cholesterol in blood.",
+      "preparation": "Fasting for 9-12 hours recommended",
+      "interpretation": {
+        "desirable": "Desirable: <200 mg/dL",
+        "borderline": "Borderline high: 200-239 mg/dL",
+        "high": "High: ≥240 mg/dL"
+      }
+    },
+    "ldl_cholesterol": {
+      "name": "LDL Cholesterol (Bad Cholesterol)",
+      "normal_range": "Less than 100 mg/dL",
+      "unit": "mg/dL",
+      "description": "Measures low-density lipoprotein.",
+      "preparation": "Fasting for 9-12 hours recommended",
+      "interpretation": {
+        "optimal": "Optimal: <100 mg/dL",
+        "near_optimal": "Near optimal: 100-129 mg/dL",
+        "borderline": "Borderline high: 130-159 mg/dL",
+        "high": "High: 160-189 mg/dL"
+      }
+    },
+    "hdl_cholesterol": {
+      "name": "HDL Cholesterol (Good Cholesterol)",
+      "normal_range_male": "More than 40 mg/dL",
+      "normal_range_female": "More than 50 mg/dL",
+      "unit": "mg/dL",
+      "description": "Measures high-density lipoprotein.",
+      "preparation": "Fasting for 9-12 hours recommended",
+      "interpretation": {
+        "low": "Low: <40 mg/dL (male), <50 mg/dL (female)",
+        "normal": "Normal: ≥40 mg/dL (male), ≥50 mg/dL (female)"
+      }
+    },
+    "thyroid_tsh": {
+      "name": "Thyroid Stimulating Hormone (TSH)",
+      "normal_range": "0.4-4.0 mIU/L",
+      "unit": "mIU/L",
+      "description": "Measures thyroid function.",
+      "preparation": "No preparation needed",
+      "interpretation": {
+        "low": "Hyperthyroidism: <0.4 mIU/L",
+        "normal": "Normal: 0.4-4.0 mIU/L",
+        "high": "Hypothyroidism: >4.0 mIU/L"
+      }
+    },
+    "liver_function_ast": {
+      "name": "AST (Aspartate Aminotransferase)",
+      "normal_range": "10-40 IU/L",
+      "unit": "IU/L",
+      "description": "Measures liver enzyme activity.",
+      "preparation": "No preparation needed",
+      "interpretation": {
+        "normal": "Normal: 10-40 IU/L",
+        "elevated": "Elevated: May indicate liver damage"
+      }
+    }
+  }
+}

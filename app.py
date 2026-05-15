@@ -1,6 +1,6 @@
 """
 MediSense AI - Healthcare Diagnosis Assistant
-Main Streamlit application with UI and integration of all modules.
+Main Streamlit application with 6-tab comprehensive healthcare platform.
 """
 
 import streamlit as st
@@ -12,6 +12,10 @@ from src.disease_engine import DiseaseEngine
 from src.emergency_detector import EmergencyDetector
 from src.specialist import SpecialistRecommender
 from src.precautions import PrecautionsManager
+from src.encyclopedia import MedicalEncyclopedia
+from src.hospital_finder import HospitalFinder
+from src.lab_reference import LabReference
+from src.nutrition import NutritionGuide
 from src.config import (
     SIDEBAR_TITLE,
     APP_TITLE,
@@ -160,20 +164,6 @@ st.markdown("""
         margin-bottom: 0.75rem;
     }
 
-    .main-header {
-        font-size: 2.5rem;
-        color: #122033;
-        font-weight: bold;
-        text-align: center;
-        margin-bottom: 1rem;
-    }
-    .subheader {
-        font-size: 1.3rem;
-        color: #2ca02c;
-        font-weight: bold;
-        margin-top: 1rem;
-        margin-bottom: 0.5rem;
-    }
     .emergency-alert {
         background-color: #ff4444;
         color: white;
@@ -182,25 +172,13 @@ st.markdown("""
         font-weight: bold;
         margin: 1rem 0;
     }
+
     .warning-alert {
         background-color: #ff9800;
         color: white;
         padding: 1rem;
         border-radius: 0.5rem;
         margin: 1rem 0;
-    }
-    .info-box {
-        background-color: #e7f3fe;
-        border-left: 4px solid #2196F3;
-        padding: 1rem;
-        margin: 1rem 0;
-    }
-    .disease-card {
-        background-color: #f9f9f9;
-        border: 1px solid #ddd;
-        padding: 1rem;
-        border-radius: 0.5rem;
-        margin: 0.5rem 0;
     }
 
     div[data-testid="stButton"] > button {
@@ -246,26 +224,26 @@ def initialize_modules():
     emergency_detector = EmergencyDetector()
     specialist_recommender = SpecialistRecommender()
     precautions_manager = PrecautionsManager()
+    encyclopedia = MedicalEncyclopedia()
+    hospital_finder = HospitalFinder()
+    lab_reference = LabReference()
+    nutrition_guide = NutritionGuide()
     
     return {
         "extractor": extractor,
         "engine": engine,
         "emergency_detector": emergency_detector,
         "specialist_recommender": specialist_recommender,
-        "precautions_manager": precautions_manager
+        "precautions_manager": precautions_manager,
+        "encyclopedia": encyclopedia,
+        "hospital_finder": hospital_finder,
+        "lab_reference": lab_reference,
+        "nutrition_guide": nutrition_guide
     }
 
 
 def create_confidence_chart(predictions: List[Dict[str, Any]]) -> go.Figure:
-    """
-    Create a Plotly bar chart for disease confidence scores.
-    
-    Args:
-        predictions: List of disease predictions
-        
-    Returns:
-        Plotly figure object
-    """
+    """Create a Plotly bar chart for disease confidence scores."""
     if not predictions:
         return go.Figure()
     
@@ -306,12 +284,12 @@ def render_hero() -> None:
         """
         <div class="hero">
             <h1>MediSense AI</h1>
-            <p>Clinical-style symptom triage with real NLP backend support, emergency detection, and care guidance.</p>
+            <p>Comprehensive healthcare platform with AI diagnosis, medical encyclopedia, hospital finder, and nutrition guidance.</p>
             <div class="hero-pill-row">
-                <span class="hero-pill">NLP symptom extraction</span>
-                <span class="hero-pill">Disease ranking</span>
-                <span class="hero-pill">Emergency detection</span>
-                <span class="hero-pill">Specialist guidance</span>
+                <span class="hero-pill">💬 AI Symptom Analysis</span>
+                <span class="hero-pill">📚 Medical Encyclopedia</span>
+                <span class="hero-pill">🏨 Hospital Finder</span>
+                <span class="hero-pill">🥗 Nutrition Guide</span>
             </div>
         </div>
         """,
@@ -336,7 +314,7 @@ def render_metric(label: str, value: str, note: str) -> None:
 def render_quick_case_buttons() -> None:
     """Render preset symptom examples."""
     st.markdown("<div class='section-title'>Quick examples</div>", unsafe_allow_html=True)
-    st.markdown("<div class='section-subtitle'>Use a sample case to see the full flow immediately.</div>", unsafe_allow_html=True)
+    st.markdown("<div class='section-subtitle'>Try a sample case to see the analysis.</div>", unsafe_allow_html=True)
 
     samples = {
         "Flu-like": "I have fever, chills, cough, sore throat, and body pain.",
@@ -356,7 +334,7 @@ def display_symptoms(symptoms: List[str]) -> None:
     """Display extracted symptoms."""
     if symptoms:
         st.markdown("<div class='section-title'>Extracted symptoms</div>", unsafe_allow_html=True)
-        st.markdown("<div class='section-subtitle'>Detected by the active NLP backend.</div>", unsafe_allow_html=True)
+        st.markdown("<div class='section-subtitle'>Detected by NLP backend.</div>", unsafe_allow_html=True)
         cols = st.columns(5 if len(symptoms) > 1 else 1)
         for i, symptom in enumerate(symptoms[:5]):
             with cols[i % len(cols)]:
@@ -365,7 +343,7 @@ def display_symptoms(symptoms: List[str]) -> None:
         if len(symptoms) > 5:
             st.caption(f"And {len(symptoms) - 5} more symptom(s).")
     else:
-        st.warning("No symptoms detected. Please provide more detailed symptom information.")
+        st.warning("No symptoms detected. Please provide more detailed information.")
 
 
 def display_predictions(predictions: List[Dict[str, Any]]) -> None:
@@ -375,9 +353,8 @@ def display_predictions(predictions: List[Dict[str, Any]]) -> None:
         return
     
     st.markdown("<div class='section-title'>Top predicted diseases</div>", unsafe_allow_html=True)
-    st.markdown("<div class='section-subtitle'>Sorted by confidence score and symptom overlap.</div>", unsafe_allow_html=True)
+    st.markdown("<div class='section-subtitle'>Sorted by confidence score.</div>", unsafe_allow_html=True)
     
-    # Create table data
     table_data = []
     for i, pred in enumerate(predictions, 1):
         severity_color = {
@@ -391,23 +368,14 @@ def display_predictions(predictions: List[Dict[str, Any]]) -> None:
             "Disease": pred["disease"],
             "Confidence": f"{pred['confidence']:.1f}%",
             "Severity": f"{severity_color} {pred.get('severity', 'N/A').title()}",
-            "Matched Symptoms": f"{pred['matched_symptoms']}/{pred['total_symptoms']}"
+            "Matched": f"{pred['matched_symptoms']}/{pred['total_symptoms']}"
         })
     
     st.table(table_data)
 
 
 def display_emergency_alert(modules: Dict, symptoms: List[str]) -> bool:
-    """
-    Display emergency alert if needed.
-    
-    Args:
-        modules: Dictionary of initialized modules
-        symptoms: List of extracted symptoms
-        
-    Returns:
-        True if emergency detected, False otherwise
-    """
+    """Display emergency alert if needed."""
     detector = modules["emergency_detector"]
     
     if detector.is_emergency(symptoms):
@@ -441,25 +409,245 @@ def display_precautions(modules: Dict, predictions: List[Dict]) -> None:
         for i, precaution in enumerate(precautions, 1):
             st.markdown(f"<div class='result-card'>{i}. {precaution}</div>", unsafe_allow_html=True)
     else:
-        st.info("No specific precautions available for these conditions.")
+        st.info("No specific precautions available.")
+
+
+def render_encyclopedia_tab(modules: Dict) -> None:
+    """Render medical encyclopedia tab."""
+    st.markdown("<div class='section-title'>🏥 Medical Encyclopedia</div>", unsafe_allow_html=True)
+    st.markdown("<div class='section-subtitle'>Search for diseases, symptoms, medications, and first aid information.</div>", unsafe_allow_html=True)
+    
+    encyclopedia = modules["encyclopedia"]
+    
+    search_type = st.selectbox("Search for:", ["Disease", "Symptom", "Medication", "First Aid"], key="enc_search_type")
+    search_query = st.text_input("Enter search term...", placeholder="Type disease, symptom, or medication name", key="enc_search")
+    
+    if search_query:
+        if search_type == "Disease":
+            result = encyclopedia.search_disease(search_query)
+            if result:
+                st.markdown(f"### {result.get('name', 'Disease')}")
+                st.markdown(f"**Description:** {result.get('description', 'N/A')}")
+                if result.get('symptoms'):
+                    st.markdown(f"**Symptoms:** {', '.join(result.get('symptoms', []))}")
+                if result.get('treatment'):
+                    st.markdown(f"**Treatment:** {result.get('treatment', 'N/A')}")
+                if result.get('prevention'):
+                    st.markdown(f"**Prevention:** {result.get('prevention', 'N/A')}")
+            else:
+                st.warning("Disease not found.")
+        
+        elif search_type == "Symptom":
+            result = encyclopedia.search_symptom(search_query)
+            if result:
+                st.markdown(f"### {result.get('name', 'Symptom')}")
+                st.markdown(f"**Definition:** {result.get('definition', 'N/A')}")
+                diseases_with_symptom = encyclopedia.get_disease_by_symptom(search_query)
+                if diseases_with_symptom:
+                    st.markdown("**Associated conditions:**")
+                    for disease in diseases_with_symptom:
+                        st.markdown(f"- {disease}")
+            else:
+                st.warning("Symptom not found.")
+        
+        elif search_type == "Medication":
+            result = encyclopedia.search_medication(search_query)
+            if result:
+                st.markdown(f"### {result.get('name', 'Medication')}")
+                if result.get('dosage'):
+                    st.markdown(f"**Dosage:** {result.get('dosage', 'N/A')}")
+                if result.get('uses'):
+                    st.markdown(f"**Uses:** {result.get('uses', 'N/A')}")
+            else:
+                st.warning("Medication not found.")
+        
+        elif search_type == "First Aid":
+            result = encyclopedia.get_first_aid(search_query)
+            if result:
+                st.markdown(f"### {result.get('condition', 'First Aid')}")
+                if result.get('steps'):
+                    st.markdown("**Steps:**")
+                    for i, step in enumerate(result.get('steps', []), 1):
+                        st.markdown(f"{i}. {step}")
+            else:
+                st.warning("First aid info not found.")
+    else:
+        st.info("Enter a search query to find medical information.")
+
+
+def render_hospital_finder_tab(modules: Dict) -> None:
+    """Render hospital finder tab (Mysuru area only)."""
+    st.markdown("<div class='section-title'>🏨 Hospital Finder - Mysuru Area</div>", unsafe_allow_html=True)
+    st.markdown("<div class='section-subtitle'>Find hospitals and medical facilities in Mysuru.</div>", unsafe_allow_html=True)
+    
+    hospital_finder = modules["hospital_finder"]
+    
+    search_type = st.selectbox("Search by:", ["Specialty", "Category", "All Hospitals", "Emergency Services"], key="hosp_search_type")
+    
+    if search_type == "Specialty":
+        specialties = hospital_finder.get_all_specialties()
+        selected_specialty = st.selectbox("Select specialty:", specialties, key="hosp_specialty")
+        hospitals = hospital_finder.search_by_specialty(selected_specialty)
+        
+        if hospitals:
+            st.markdown(f"### {len(hospitals)} hospital(s) offering {selected_specialty}")
+            for hospital in hospitals:
+                with st.expander(f"🏥 {hospital.get('name')} ({hospital.get('category')})"):
+                    st.markdown(f"**Phone:** {hospital.get('phone')}")
+                    st.markdown(f"**Address:** {hospital.get('address')}")
+                    st.markdown(f"**Beds:** {hospital.get('beds')}, **ICU:** {hospital.get('icu_beds')}")
+                    if hospital.get('website'):
+                        st.markdown(f"**Website:** {hospital.get('website')}")
+        else:
+            st.warning("No hospitals found for this specialty.")
+    
+    elif search_type == "Category":
+        category = st.selectbox("Select category:", ["Government", "Private"], key="hosp_category")
+        hospitals = hospital_finder.search_by_category(category)
+        
+        if hospitals:
+            st.markdown(f"### {category} Hospitals ({len(hospitals)} found)")
+            for hospital in hospitals:
+                with st.expander(f"🏥 {hospital.get('name')}"):
+                    st.markdown(f"**Specialties:** {', '.join(hospital.get('specialties', []))}")
+                    st.markdown(f"**Phone:** {hospital.get('phone')}")
+                    st.markdown(f"**Address:** {hospital.get('address')}")
+        else:
+            st.warning("No hospitals found.")
+    
+    elif search_type == "All Hospitals":
+        hospitals = hospital_finder.get_all_hospitals()
+        st.markdown(f"### All Hospitals in Mysuru ({len(hospitals)} found)")
+        for hospital in hospitals:
+            with st.expander(f"🏥 {hospital.get('name')} - {hospital.get('category')}"):
+                st.markdown(f"**Specialties:** {', '.join(hospital.get('specialties', []))}")
+                st.markdown(f"**Phone:** {hospital.get('phone')}")
+                st.markdown(f"**Address:** {hospital.get('address')}")
+    
+    elif search_type == "Emergency Services":
+        hospitals = hospital_finder.get_emergency_hospitals()
+        st.markdown(f"### 24/7 Emergency Services ({len(hospitals)} found)")
+        for hospital in hospitals:
+            with st.expander(f"🚨 {hospital.get('name')} - {hospital.get('category')}"):
+                st.markdown(f"**Phone:** {hospital.get('phone')}")
+                st.markdown(f"**Address:** {hospital.get('address')}")
+                st.markdown(f"**ICU Beds:** {hospital.get('icu_beds')}")
+
+
+def render_lab_reference_tab(modules: Dict) -> None:
+    """Render lab test reference tab."""
+    st.markdown("<div class='section-title'>🔬 Lab Test Reference</div>", unsafe_allow_html=True)
+    st.markdown("<div class='section-subtitle'>Lab test ranges, interpretations, and guidelines.</div>", unsafe_allow_html=True)
+    
+    lab_reference = modules["lab_reference"]
+    
+    test_names = lab_reference.get_test_names()
+    selected_test = st.selectbox("Select a lab test:", test_names, key="lab_test")
+    
+    if selected_test:
+        test = lab_reference.search_test(selected_test)
+        
+        if test:
+            st.markdown(f"### {test.get('name')}")
+            st.markdown(f"**Description:** {test.get('description', 'N/A')}")
+            st.markdown(f"**Normal Range:** {test.get('normal_range', 'N/A')}")
+            st.markdown(f"**Unit:** {test.get('unit', 'N/A')}")
+            st.markdown(f"**Preparation:** {test.get('preparation', 'N/A')}")
+            
+            if test.get('interpretation'):
+                st.markdown("**Interpretation:**")
+                for key, value in test.get('interpretation', {}).items():
+                    st.markdown(f"- **{key.replace('_', ' ').title()}:** {value}")
+
+
+def render_nutrition_tab(modules: Dict) -> None:
+    """Render nutrition guide tab."""
+    st.markdown("<div class='section-title'>🥗 Nutrition Guide</div>", unsafe_allow_html=True)
+    st.markdown("<div class='section-subtitle'>Personalized nutrition recommendations for health conditions.</div>", unsafe_allow_html=True)
+    
+    nutrition_guide = modules["nutrition_guide"]
+    
+    conditions = nutrition_guide.get_all_conditions()
+    selected_condition = st.selectbox("Select a condition:", conditions, key="nutrition_condition")
+    
+    if selected_condition:
+        nutrition = nutrition_guide.get_nutrition_for_condition(selected_condition)
+        
+        if nutrition:
+            st.markdown(f"### {nutrition.get('name')}")
+            st.markdown(f"**Description:** {nutrition.get('description', 'N/A')}")
+            
+            col1, col2 = st.columns(2)
+            
+            with col1:
+                st.markdown("#### ✓ Foods to Eat")
+                foods_to_eat = nutrition.get('foods_to_eat', [])
+                for food in foods_to_eat:
+                    st.markdown(f"- {food}")
+            
+            with col2:
+                st.markdown("#### ✗ Foods to Avoid")
+                foods_to_avoid = nutrition.get('foods_to_avoid', [])
+                for food in foods_to_avoid:
+                    st.markdown(f"- {food}")
+            
+            st.markdown("#### 🍽️ Meal Planning Tips")
+            tips = nutrition.get('meal_plan_tips', [])
+            for tip in tips:
+                st.markdown(f"- {tip}")
+
+
+def render_about_tab() -> None:
+    """Render about tab."""
+    st.markdown("<div class='section-title'>ℹ️ About MediSense AI</div>", unsafe_allow_html=True)
+    
+    st.markdown("""
+    ### Comprehensive Healthcare Platform
+    
+    **MediSense AI** provides:
+    
+    - **💬 AI Symptom Analysis** - Smart symptom extraction and disease prediction
+    - **📚 Medical Encyclopedia** - Searchable medical information database
+    - **🏨 Hospital Finder** - Locate hospitals in Mysuru by specialty
+    - **🔬 Lab Reference** - Lab test ranges and interpretations
+    - **🥗 Nutrition Guide** - Personalized dietary recommendations
+    - **🚨 Emergency Detection** - Identifies critical symptoms
+    
+    ### Technologies
+    
+    - **Python 3.12+** - Core runtime
+    - **Streamlit** - Web framework
+    - **spaCy & Transformers** - NLP engine
+    - **Plotly** - Data visualization
+    - **JSON** - Data storage
+    
+    ### Disclaimer
+    """)
+    
+    st.markdown(MEDICAL_DISCLAIMER)
+    
+    st.markdown("""
+    ---
+    **Version:** 2.0.0 | **Status:** Production Ready
+    """)
 
 
 def main():
-    """Main Streamlit application."""
-
-    # Initialize modules once so the sidebar and main workflow share the same cached objects.
+    """Main Streamlit application with 6-tab interface."""
+    
+    # Initialize modules
     modules = initialize_modules()
     
     # Sidebar
     with st.sidebar:
         st.markdown(f"## {SIDEBAR_TITLE}")
-        st.caption("Medical triage support with a polished, guided workflow.")
+        st.caption("AI-powered healthcare assistance platform")
         st.markdown("---")
-        st.markdown("### System status")
+        st.markdown("### System Status")
         st.markdown(
             f"""
             <div class='result-card'>
-                <strong>NLP backend</strong><br/>
+                <strong>NLP Backend</strong><br/>
                 {modules['extractor'].backend_name}<br/>
                 <small>Model: {modules['extractor'].model_name}</small>
             </div>
@@ -468,114 +656,113 @@ def main():
         )
         st.markdown("---")
         st.markdown(MEDICAL_DISCLAIMER)
-        st.markdown("---")
-        st.markdown("### How to use")
-        st.markdown("""
-        1. Enter symptoms in plain language
-        2. Pick a sample case or type your own
-        3. Review predicted diseases and emergency alerts
-        4. Consult a healthcare professional
-        """)
     
-    # Main content
+    # Hero section
     render_hero()
+    
+    # Main tabs
+    tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
+        "💬 Chatbot",
+        "📚 Medical Encyclopedia",
+        "🏨 Hospital Finder",
+        "🔬 Lab Reference",
+        "🥗 Nutrition Guide",
+        "ℹ️ About"
+    ])
+    
+    # Tab 1: Chatbot
+    with tab1:
+        st.markdown("<div class='surface-card'>", unsafe_allow_html=True)
+        st.markdown("<div class='section-title'>Symptom Analysis & Chatbot</div>", unsafe_allow_html=True)
+        st.markdown("<div class='section-subtitle'>Describe symptoms for AI analysis and disease prediction.</div>", unsafe_allow_html=True)
+        render_quick_case_buttons()
 
-    metric_cols = st.columns(3)
-    with metric_cols[0]:
-        render_metric("Supported diseases", "12", "Built-in disease knowledge base")
-    with metric_cols[1]:
-        render_metric("Emergency signals", "13", "Critical symptoms monitored")
-    with metric_cols[2]:
-        render_metric("NLP backend", modules["extractor"].backend_name, "Auto-detects available medical model")
-
-    st.markdown("<div style='height: 0.4rem'></div>", unsafe_allow_html=True)
-    
-    # Input section
-    st.markdown("<div class='surface-card'>", unsafe_allow_html=True)
-    st.markdown("<div class='section-title'>Symptom analysis</div>", unsafe_allow_html=True)
-    st.markdown("<div class='section-subtitle'>Describe what you feel in natural language. The model extracts symptoms, ranks likely conditions, and surfaces urgent cases.</div>", unsafe_allow_html=True)
-    render_quick_case_buttons()
-
-    if "symptom_input" not in st.session_state:
-        st.session_state.symptom_input = ""
-    
-    user_input = st.text_area(
-        "Enter your symptoms:",
-        height=160,
-        placeholder="Example: I have fever, headache, and body pain.",
-        label_visibility="collapsed",
-        key="symptom_input"
-    )
-    
-    # Analysis button
-    col1, col2, col3 = st.columns([1.2, 1, 2])
-    
-    with col1:
-        analyze_button = st.button("🔬 Analyze Symptoms", use_container_width=True)
-    
-    with col2:
-        clear_button = st.button("🔄 Clear", use_container_width=True)
-    
-    if clear_button:
-        st.session_state.symptom_input = ""
-        st.rerun()
-
-    st.markdown("</div>", unsafe_allow_html=True)
-    
-    # Process input
-    if analyze_button and user_input.strip():
-        # Extract symptoms
-        extractor = modules["extractor"]
-        preprocessed_text = extractor.preprocess_text(user_input)
-        symptoms = extractor.extract_symptoms(preprocessed_text)
+        if "symptom_input" not in st.session_state:
+            st.session_state.symptom_input = ""
         
-        if not symptoms:
-            st.error("❌ Unable to detect any symptoms. Please provide more specific symptom descriptions.")
-        else:
-            # Predict diseases
-            engine = modules["engine"]
-            predictions = engine.predict_diseases(symptoms)
+        user_input = st.text_area(
+            "Enter your symptoms:",
+            height=160,
+            placeholder="Example: I have fever, headache, and body pain.",
+            label_visibility="collapsed",
+            key="symptom_input"
+        )
+        
+        col1, col2 = st.columns([1.2, 1])
+        with col1:
+            analyze_button = st.button("🔬 Analyze Symptoms", use_container_width=True)
+        with col2:
+            clear_button = st.button("🔄 Clear", use_container_width=True)
+        
+        if clear_button:
+            st.session_state.symptom_input = ""
+            st.rerun()
 
-            emergency_detected = display_emergency_alert(modules, symptoms)
-            top_confidence = predictions[0]["confidence"] if predictions else 0
+        st.markdown("</div>", unsafe_allow_html=True)
+        
+        if analyze_button and user_input.strip():
+            extractor = modules["extractor"]
+            preprocessed_text = extractor.preprocess_text(user_input)
+            symptoms = extractor.extract_symptoms(preprocessed_text)
+            
+            if not symptoms:
+                st.error("❌ No symptoms detected. Please be more specific.")
+            else:
+                engine = modules["engine"]
+                predictions = engine.predict_diseases(symptoms)
 
-            summary_cols = st.columns(3)
-            with summary_cols[0]:
-                render_metric("Symptoms detected", str(len(symptoms)), "Normalized from the input text")
-            with summary_cols[1]:
-                render_metric("Top confidence", f"{top_confidence:.1f}%", "Best-matching disease score")
-            with summary_cols[2]:
-                render_metric("Emergency flag", "Yes" if emergency_detected else "No", "Immediate attention check")
+                emergency_detected = display_emergency_alert(modules, symptoms)
+                top_confidence = predictions[0]["confidence"] if predictions else 0
 
-            tabs = st.tabs(["Summary", "Predictions", "Care plan"])
+                summary_cols = st.columns(3)
+                with summary_cols[0]:
+                    render_metric("Symptoms", str(len(symptoms)), "Detected")
+                with summary_cols[1]:
+                    render_metric("Top confidence", f"{top_confidence:.1f}%", "Best match")
+                with summary_cols[2]:
+                    render_metric("Emergency", "Yes" if emergency_detected else "No", "Alert status")
 
-            with tabs[0]:
-                display_symptoms(symptoms)
-                if predictions:
-                    st.markdown("<div class='section-title'>Analysis summary</div>", unsafe_allow_html=True)
-                    st.markdown(
-                        f"<div class='result-card'>Top match: <strong>{predictions[0]['disease']}</strong> with <strong>{predictions[0]['confidence']:.1f}%</strong> confidence.</div>",
-                        unsafe_allow_html=True,
-                    )
+                inner_tabs = st.tabs(["Summary", "Predictions", "Care Plan"])
 
-            with tabs[1]:
-                if predictions:
-                    display_predictions(predictions)
-                    st.plotly_chart(create_confidence_chart(predictions), use_container_width=True)
-                else:
-                    st.warning("❌ No matching diseases found for the provided symptoms. Please consult a healthcare professional.")
+                with inner_tabs[0]:
+                    display_symptoms(symptoms)
+                    if predictions:
+                        st.markdown("<div class='section-title'>Top match</div>", unsafe_allow_html=True)
+                        st.markdown(f"<div class='result-card'><strong>{predictions[0]['disease']}</strong> ({predictions[0]['confidence']:.1f}%)</div>", unsafe_allow_html=True)
 
-            with tabs[2]:
-                if predictions:
-                    display_specialist_recommendation(modules, predictions)
-                    display_precautions(modules, predictions)
-                else:
-                    st.info("No care plan could be generated because no likely diseases were identified.")
+                with inner_tabs[1]:
+                    if predictions:
+                        display_predictions(predictions)
+                        st.plotly_chart(create_confidence_chart(predictions), use_container_width=True)
+                    else:
+                        st.warning("No diseases matched.")
 
-            st.markdown("<div class='result-card'>ℹ️ <strong>Important reminder:</strong> This application provides AI-generated predictions for educational purposes only. Always consult with a qualified healthcare professional for accurate diagnosis and treatment.</div>", unsafe_allow_html=True)
+                with inner_tabs[2]:
+                    if predictions:
+                        display_specialist_recommendation(modules, predictions)
+                        display_precautions(modules, predictions)
+                    else:
+                        st.info("No care plan available.")
+
+                st.markdown("<div class='result-card'>ℹ️ **For diagnosis: Consult a healthcare professional.**</div>", unsafe_allow_html=True)
+        
+        elif analyze_button and not user_input.strip():
+            st.warning("⚠️ Please enter symptoms.")
     
-    elif analyze_button and not user_input.strip():
-        st.warning("⚠️ Please enter your symptoms before analyzing.")
+    with tab2:
+        render_encyclopedia_tab(modules)
+    
+    with tab3:
+        render_hospital_finder_tab(modules)
+    
+    with tab4:
+        render_lab_reference_tab(modules)
+    
+    with tab5:
+        render_nutrition_tab(modules)
+    
+    with tab6:
+        render_about_tab()
 
 
 if __name__ == "__main__":

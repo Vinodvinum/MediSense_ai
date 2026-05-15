@@ -1,0 +1,79 @@
+{
+  "diseases": {
+    "flu": {
+      "name": "Influenza (Flu)",
+      "description": "A contagious respiratory illness caused by influenza viruses.",
+      "symptoms": ["fever", "cough", "sore throat", "body aches", "fatigue"],
+      "causes": ["Influenza virus infection", "Exposure to infected persons", "Poor hygiene"],
+      "treatment": ["Rest", "Fluids", "Antiviral medications", "Fever reducers"],
+      "prevention": ["Annual flu vaccine", "Hand hygiene", "Avoid close contact with sick people"],
+      "duration": "7-10 days"
+    },
+    "covid-19": {
+      "name": "COVID-19",
+      "description": "A disease caused by the SARS-CoV-2 virus.",
+      "symptoms": ["fever", "cough", "fatigue", "loss of taste or smell", "difficulty breathing"],
+      "causes": ["SARS-CoV-2 virus", "Close contact with infected persons", "Respiratory droplets"],
+      "treatment": ["Isolation", "Oxygen therapy if needed", "Antiviral treatment", "Supportive care"],
+      "prevention": ["Vaccination", "Masks in crowded areas", "Social distancing", "Hand hygiene"],
+      "duration": "2-4 weeks"
+    },
+    "migraine": {
+      "name": "Migraine",
+      "description": "A neurological condition characterized by intense headaches.",
+      "symptoms": ["severe headache", "sensitivity to light", "nausea", "vomiting", "aura"],
+      "causes": ["Stress", "Hormonal changes", "Certain foods", "Sleep changes"],
+      "treatment": ["Pain relievers", "Triptans", "Preventive medications", "Rest in dark room"],
+      "prevention": ["Identify triggers", "Regular exercise", "Stress management", "Adequate sleep"],
+      "duration": "4-72 hours"
+    },
+    "diabetes": {
+      "name": "Diabetes Mellitus",
+      "description": "A metabolic disorder affecting blood sugar regulation.",
+      "symptoms": ["excessive thirst", "frequent urination", "fatigue", "blurred vision"],
+      "causes": ["Insulin deficiency", "Insulin resistance", "Genetic factors"],
+      "treatment": ["Insulin therapy", "Oral medications", "Diet control", "Exercise"],
+      "prevention": ["Maintain healthy weight", "Regular exercise", "Balanced diet"],
+      "duration": "Chronic condition"
+    }
+  },
+  "symptoms": {
+    "fever": {
+      "definition": "Elevated body temperature above 98.6°F (37°C).",
+      "causes": ["Infection", "Inflammation", "Heat exposure"],
+      "when_to_see_doctor": "If fever persists >3 days or >103°F",
+      "management": ["Rest", "Fluids", "Fever reducers", "Cool compresses"]
+    },
+    "headache": {
+      "definition": "Pain in the head or upper neck.",
+      "causes": ["Tension", "Migraines", "Dehydration", "Stress"],
+      "when_to_see_doctor": "If sudden, severe, or persistent",
+      "management": ["Rest", "Hydration", "Pain relievers", "Stress reduction"]
+    }
+  },
+  "medications": {
+    "aspirin": {
+      "name": "Aspirin",
+      "type": "Pain reliever, anti-inflammatory",
+      "uses": ["Headache", "Fever", "Joint pain", "Heart disease prevention"],
+      "dosage": "325-500mg every 4-6 hours",
+      "side_effects": ["Stomach upset", "Bleeding risk"],
+      "contraindications": ["Aspirin allergy", "Bleeding disorders"]
+    }
+  },
+  "first_aid": {
+    "burns": {
+      "degree": "First, second, or third",
+      "immediate_action": ["Cool with cold water", "Remove jewelry", "Cover with clean cloth"],
+      "avoid": ["Ice directly on skin", "Removing stuck clothing"],
+      "when_to_see_doctor": "For second/third degree or large burns"
+    }
+  },
+  "preventive_care": {
+    "exercise": "150 minutes of moderate aerobic activity per week",
+    "diet": "Balanced diet with fruits, vegetables, whole grains",
+    "sleep": "7-9 hours of quality sleep daily",
+    "stress_management": "Meditation, yoga, or mindfulness practices",
+    "screenings": "Annual health check-ups and age-appropriate screenings"
+  }
+}

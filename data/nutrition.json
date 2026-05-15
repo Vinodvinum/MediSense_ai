@@ -1,0 +1,148 @@
+{
+  "nutrition": {
+    "diabetes": {
+      "name": "Diabetes Recovery Diet",
+      "description": "Diet plan for diabetes management and blood sugar control.",
+      "foods_to_eat": [
+        "Leafy greens (spinach, kale, lettuce)",
+        "Whole grains (brown rice, oats, whole wheat bread)",
+        "Lean proteins (chicken, fish, tofu)",
+        "Low-fat dairy (yogurt, milk)",
+        "Nuts and seeds (almonds, walnuts)",
+        "Berries (blueberries, strawberries)",
+        "Non-starchy vegetables (broccoli, cauliflower)"
+      ],
+      "foods_to_avoid": [
+        "Sugary drinks and sodas",
+        "Refined carbohydrates (white bread, pasta)",
+        "Processed foods and snacks",
+        "High-fat meats and full-fat dairy",
+        "Sweets and desserts",
+        "Fried foods"
+      ],
+      "meal_plan_tips": [
+        "Eat 5-6 small meals throughout the day",
+        "Include protein with every meal",
+        "Choose complex carbohydrates",
+        "Limit portion sizes",
+        "Drink plenty of water"
+      ]
+    },
+    "hypertension": {
+      "name": "High Blood Pressure Diet",
+      "description": "DASH diet for managing high blood pressure.",
+      "foods_to_eat": [
+        "Fresh fruits and vegetables",
+        "Low-fat dairy products",
+        "Lean meats and poultry",
+        "Whole grains",
+        "Olive oil",
+        "Nuts and seeds",
+        "Fish rich in omega-3 (salmon, tuna)"
+      ],
+      "foods_to_avoid": [
+        "High-sodium processed foods",
+        "Salt and salt-containing seasonings",
+        "Cured meats and bacon",
+        "High-fat dairy",
+        "Sugary beverages",
+        "Alcohol (excessive)",
+        "Fried foods"
+      ],
+      "meal_plan_tips": [
+        "Limit sodium to less than 2,300 mg/day",
+        "Eat 4-5 servings of vegetables",
+        "Include 2-3 servings of fruits",
+        "Choose low-fat dairy options",
+        "Limit saturated fats"
+      ]
+    },
+    "cold_and_flu": {
+      "name": "Cold & Flu Recovery Diet",
+      "description": "Nutrition to support immune system during cold and flu recovery.",
+      "foods_to_eat": [
+        "Chicken or vegetable broth",
+        "Citrus fruits (oranges, lemons, grapefruits)",
+        "Garlic and ginger",
+        "Honey",
+        "Warm herbal teas",
+        "Vegetables rich in vitamin C (bell peppers, broccoli)",
+        "Zinc-rich foods (pumpkin seeds, cashews)",
+        "Yogurt with probiotics"
+      ],
+      "foods_to_avoid": [
+        "Sugary foods and drinks",
+        "Alcohol",
+        "Caffeine in excess",
+        "Heavy, hard-to-digest foods",
+        "Dairy (if congested)",
+        "Spicy foods (may worsen symptoms)"
+      ],
+      "meal_plan_tips": [
+        "Stay hydrated with water and warm beverages",
+        "Eat small, frequent meals",
+        "Get adequate sleep",
+        "Consider vitamin C supplementation",
+        "Consume foods with antioxidants"
+      ]
+    },
+    "weight_loss": {
+      "name": "Weight Loss Diet",
+      "description": "Balanced diet for healthy and sustainable weight loss.",
+      "foods_to_eat": [
+        "Vegetables (all types, especially green leafy)",
+        "Fruits (in moderation)",
+        "Lean proteins (chicken, fish, legumes)",
+        "Whole grains",
+        "Low-fat dairy",
+        "Nuts and seeds (small portions)",
+        "Water and herbal teas"
+      ],
+      "foods_to_avoid": [
+        "Processed and packaged foods",
+        "Sugar and sugary drinks",
+        "High-calorie snacks and desserts",
+        "Fried foods",
+        "High-fat meats",
+        "Alcohol",
+        "Fast food"
+      ],
+      "meal_plan_tips": [
+        "Create a calorie deficit (500-1000 calories/day)",
+        "Eat protein with every meal (keeps you full longer)",
+        "Include fiber-rich foods",
+        "Eat slowly and mindfully",
+        "Combine with regular exercise",
+        "Track food intake"
+      ]
+    },
+    "anemia": {
+      "name": "Anemia Recovery Diet",
+      "description": "Iron-rich diet to increase hemoglobin levels.",
+      "foods_to_eat": [
+        "Red meat and liver",
+        "Poultry (chicken, turkey)",
+        "Fish and seafood",
+        "Legumes (beans, lentils, chickpeas)",
+        "Dark leafy greens (spinach, kale)",
+        "Fortified cereals",
+        "Eggs",
+        "Citrus fruits (enhance iron absorption)"
+      ],
+      "foods_to_avoid": [
+        "Tea and coffee (reduce iron absorption)",
+        "Calcium supplements with meals",
+        "High-fiber foods in large amounts",
+        "Processed foods",
+        "Alcohol"
+      ],
+      "meal_plan_tips": [
+        "Consume iron-rich foods with vitamin C for better absorption",
+        "Space calcium and iron supplements apart",
+        "Cook in cast-iron cookware",
+        "Eat small frequent meals",
+        "Have blood tests to monitor progress"
+      ]
+    }
+  }
+}

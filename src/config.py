@@ -15,6 +15,10 @@ DATA_DIR = PROJECT_ROOT / "data"
 DISEASE_DB_PATH = DATA_DIR / "disease_db.json"
 SPECIALISTS_PATH = DATA_DIR / "specialists.json"
 PRECAUTIONS_PATH = DATA_DIR / "precautions.json"
+ENCYCLOPEDIA_PATH = DATA_DIR / "encyclopedia.json"
+HOSPITALS_PATH = DATA_DIR / "hospitals.json"
+LAB_TESTS_PATH = DATA_DIR / "lab_tests.json"
+NUTRITION_PATH = DATA_DIR / "nutrition.json"
 
 # Emergency symptoms that require immediate attention
 EMERGENCY_SYMPTOMS = {

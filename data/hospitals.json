@@ -1,0 +1,98 @@
+{
+  "hospitals": {
+    "manipal_hospital": {
+      "name": "Manipal Hospital Mysuru",
+      "address": "JLB Garden, Yadavagiri, Mysuru 570017",
+      "phone": "+91-821-3034-3000",
+      "specialties": ["Cardiology", "Neurology", "Orthopedics", "General Surgery"],
+      "category": "Private",
+      "beds": 350,
+      "icu_beds": 45,
+      "website": "www.manipalhospitals.com",
+      "emergency_available": true,
+      "ambulance_service": true,
+      "latitude": 12.3045,
+      "longitude": 76.6551
+    },
+    "apollo_hospital": {
+      "name": "Apollo Hospitals Mysuru",
+      "address": "Vinoba Road, Kuvempunagar, Mysuru 570023",
+      "phone": "+91-821-4271-2222",
+      "specialties": ["Oncology", "Pediatrics", "Gynecology", "Urology"],
+      "category": "Private",
+      "beds": 280,
+      "icu_beds": 35,
+      "website": "www.apollohospitals.com",
+      "emergency_available": true,
+      "ambulance_service": true,
+      "latitude": 12.2955,
+      "longitude": 76.6456
+    },
+    "Sri_Jayadeva_Institute": {
+      "name": "Sri Jayadeva Institute of Cardiovascular Sciences",
+      "address": "Jayadeva Nagar, Mysuru 570004",
+      "phone": "+91-821-2575-000",
+      "specialties": ["Cardiology", "Cardiac Surgery", "Cardiothoracic Surgery"],
+      "category": "Government",
+      "beds": 100,
+      "icu_beds": 20,
+      "website": "www.srijayadeva.org",
+      "emergency_available": true,
+      "ambulance_service": true,
+      "latitude": 12.3015,
+      "longitude": 76.6341
+    },
+    "govt_medical_college": {
+      "name": "Government Medical College & Research Institute",
+      "address": "Irwin Road, Mysuru 570001",
+      "phone": "+91-821-2432-222",
+      "specialties": ["General Medicine", "Surgery", "Pediatrics", "Obstetrics"],
+      "category": "Government",
+      "beds": 420,
+      "icu_beds": 50,
+      "website": "www.gmcmysore.org",
+      "emergency_available": true,
+      "ambulance_service": true,
+      "latitude": 12.2945,
+      "longitude": 76.6280
+    },
+    "bowring_hospital": {
+      "name": "Bowring & Lady Curzon Hospital",
+      "address": "Sayyaji Rao Road, Mysuru 570001",
+      "phone": "+91-821-2434-321",
+      "specialties": ["General Medicine", "Psychiatry", "Tuberculosis"],
+      "category": "Government",
+      "beds": 200,
+      "icu_beds": 15,
+      "website": "www.bowringhospital.org",
+      "emergency_available": true,
+      "ambulance_service": true,
+      "latitude": 12.3025,
+      "longitude": 76.6150
+    },
+    "fortis_hospital": {
+      "name": "Fortis Hospitals Mysuru",
+      "address": "Contour Road, Yadavagiri, Mysuru 570017",
+      "phone": "+91-821-3039-999",
+      "specialties": ["Orthopedics", "Neurosurgery", "Gastroenterology", "Pulmonology"],
+      "category": "Private",
+      "beds": 200,
+      "icu_beds": 25,
+      "website": "www.fortishealthcare.com",
+      "emergency_available": true,
+      "ambulance_service": true,
+      "latitude": 12.3065,
+      "longitude": 76.6580
+    }
+  },
+  "specialties": [
+    "Cardiology",
+    "Neurology",
+    "Orthopedics",
+    "Oncology",
+    "Pediatrics",
+    "General Medicine",
+    "Surgery",
+    "Psychiatry"
+  ]
+}
