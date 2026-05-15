@@ -630,7 +630,13 @@ def render_about_tab() -> None:
     ---
     **Version:** 2.0.0 | **Status:** Production Ready
     """)
-
+ 
+def render_footer() -> None:
+    """Render a small footer at the bottom of the app."""
+    st.markdown(
+        "<div style='text-align:center; margin-top:1.5rem; color:#6b7280; font-size:0.9rem;'>Built by Manoj SM</div>",
+        unsafe_allow_html=True,
+    )
 
 def main():
     """Main Streamlit application with 6-tab interface."""
@@ -763,6 +769,7 @@ def main():
     
     with tab6:
         render_about_tab()
+        render_footer()
 
 
 if __name__ == "__main__":

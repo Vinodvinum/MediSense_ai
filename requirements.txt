@@ -1,12 +1,12 @@
-streamlit>=1.28.0
-pandas>=1.5.0
-plotly>=5.14.0
-spacy>=3.6.0
-python-dotenv>=1.0.0
-pytest>=7.4.0
-requests>=2.31.0
-transformers>=4.41.0
+streamlit
+pandas
+plotly
+spacy
+python-dotenv
+pytest
+requests
+transformers
+torch
 
-# Optional medical NER models (can be installed separately)
-# huggingface-hub>=0.16.0
-# torch>=2.0.0
+# Optional: huggingface-hub (install if needed for model hub utilities)
+# huggingface-hub
