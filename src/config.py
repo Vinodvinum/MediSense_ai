@@ -40,6 +40,7 @@ TOP_DISEASES_COUNT = 5  # Number of top diseases to return
 # NLP Settings
 NLP_MODEL = "en_core_web_sm"  # spaCy model for basic NLP
 USE_MEDICAL_NER = True  # Toggle for medical NER model if available
+MEDICAL_NER_MODEL = os.getenv("MEDICAL_NER_MODEL", "d4data/biomedical-ner-all")
 
 # Streamlit configuration
 SIDEBAR_TITLE = "🏥 MediSense AI"

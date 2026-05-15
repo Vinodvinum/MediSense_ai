@@ -3,9 +3,9 @@ NLP Extractor for symptom extraction from user input.
 Uses spaCy for basic NLP and supports medical NER models.
 """
 
+import os
 import re
-from typing import List, Set, Optional
-from pathlib import Path
+from typing import Any, List
 
 try:
     import spacy
@@ -13,7 +13,13 @@ try:
 except ImportError:
     SPACY_AVAILABLE = False
 
-from src.config import NLP_MODEL, USE_MEDICAL_NER
+try:
+    from transformers import pipeline
+    TRANSFORMERS_AVAILABLE = True
+except ImportError:
+    TRANSFORMERS_AVAILABLE = False
+
+from src.config import NLP_MODEL, USE_MEDICAL_NER, MEDICAL_NER_MODEL
 
 
 class NLPExtractor:
@@ -31,6 +37,8 @@ class NLPExtractor:
         """
         self.nlp = None
         self.use_medical_model = use_medical_model
+        self.backend_name = "keywords"
+        self.model_name = NLP_MODEL
         self._load_model()
         
         # Common symptom keywords for fallback extraction
@@ -52,25 +60,57 @@ class NLPExtractor:
         
         try:
             if self.use_medical_model:
-                # Try to load medical NER model
+                if self._load_transformer_medical_model():
+                    return
+
+                # Try to load a local spaCy medical model as a second option.
                 try:
                     self.nlp = spacy.load("en_ner_bc5cdr_md")
+                    self.backend_name = "spacy-medical:en_ner_bc5cdr_md"
+                    self.model_name = "en_ner_bc5cdr_md"
                     print("Loaded medical NER model: en_ner_bc5cdr_md")
+                    return
                 except OSError:
                     print("Medical NER model not found. Falling back to en_core_web_sm")
                     self.nlp = spacy.load(NLP_MODEL)
+                    self.backend_name = f"spacy:{NLP_MODEL}"
+                    self.model_name = NLP_MODEL
             else:
                 self.nlp = spacy.load(NLP_MODEL)
+                self.backend_name = f"spacy:{NLP_MODEL}"
+                self.model_name = NLP_MODEL
                 print(f"Loaded NLP model: {NLP_MODEL}")
         except OSError as e:
             print(f"Failed to load spaCy model: {e}")
             print("Downloading model...")
             import subprocess
-            subprocess.run(["python", "-m", "spacy", "download", NLP_MODEL])
+            import sys
+            subprocess.run([sys.executable, "-m", "spacy", "download", NLP_MODEL], check=False)
             try:
                 self.nlp = spacy.load(NLP_MODEL)
+                self.backend_name = f"spacy:{NLP_MODEL}"
+                self.model_name = NLP_MODEL
             except:
                 print("Warning: Could not load spaCy model. Using basic extraction.")
+
+    def _load_transformer_medical_model(self) -> bool:
+        """Load a real Hugging Face medical NER model when available."""
+        if not TRANSFORMERS_AVAILABLE:
+            return False
+
+        try:
+            self.nlp = pipeline(
+                task="token-classification",
+                model=MEDICAL_NER_MODEL,
+                aggregation_strategy="simple"
+            )
+            self.backend_name = f"transformers:{MEDICAL_NER_MODEL}"
+            self.model_name = MEDICAL_NER_MODEL
+            print(f"Loaded medical NER model: {MEDICAL_NER_MODEL}")
+            return True
+        except Exception as exc:
+            print(f"Medical transformer NER unavailable: {exc}")
+            return False
     
     def extract_symptoms(self, text: str) -> List[str]:
         """
@@ -107,6 +147,9 @@ class NLPExtractor:
             List of extracted symptoms
         """
         try:
+            if self.backend_name.startswith("transformers:"):
+                return self._extract_with_transformers(text)
+
             doc = self.nlp(text)
             symptoms = []
             
@@ -128,6 +171,42 @@ class NLPExtractor:
             return symptoms
         except Exception as e:
             print(f"Error in NLP extraction: {e}")
+            return []
+
+    def _extract_with_transformers(self, text: str) -> List[str]:
+        """Extract symptoms using a Hugging Face token classification pipeline."""
+        try:
+            entities = self.nlp(text)
+            symptoms = []
+
+            accepted_labels = {
+                "SYMPTOM",
+                "SIGNS",
+                "SIGN",
+                "DISEASE",
+                "CONDITION",
+                "DISORDER",
+                "PROBLEM",
+                "BODYPART",
+                "ANATOMY",
+                "MEDICAL_CONDITION"
+            }
+
+            for entity in entities:
+                label = str(entity.get("entity_group") or entity.get("entity") or "").upper()
+                value = str(entity.get("word") or entity.get("text") or "").strip()
+                normalized = self.preprocess_text(value)
+
+                if not normalized:
+                    continue
+
+                if label in accepted_labels or self._is_symptom_like(normalized):
+                    if normalized not in symptoms:
+                        symptoms.append(normalized)
+
+            return symptoms
+        except Exception as e:
+            print(f"Error in transformer extraction: {e}")
             return []
     
     def _extract_with_keywords(self, text: str) -> List[str]:
