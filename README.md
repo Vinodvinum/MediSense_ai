@@ -71,7 +71,7 @@ Always consult qualified healthcare professionals for medical concerns.
 
 ---
 
-**Built by Manoj SM** | [GitHub](https://github.com/Vinodvinum) | [Repository](https://github.com/Vinodvinum/MediSense_ai)
+**Built by Vinod M** | [GitHub](https://github.com/Vinodvinum) | [Repository](https://github.com/Vinodvinum/MediSense_ai)
 
 ---
 
@@ -79,40 +79,40 @@ Always consult qualified healthcare professionals for medical concerns.
 
 ```
 ┌──────────────────────────────┐
-│      Streamlit Frontend      │
-│ (Text input, Charts, Tables) │
+│      Streamlit Frontend            │
+│ (Text input, Charts, Tables)       │
 └──────────────┬───────────────┘
                │
                ▼
 ┌──────────────────────────────┐
-│      NLP Extractor           │
-│ (spaCy-based symptom parsing)│
+│      NLP Extractor                 │
+│ (spaCy-based symptom parsing).     │
 └──────────────┬───────────────┘
                │
                ▼
 ┌──────────────────────────────┐
-│    Disease Prediction        │
-│    (Confidence scoring)      │
+│    Disease Prediction              │
+│    (Confidence scoring)            │
 └──────┬───────────────────────┘
        │
    ┌───┴────────────────────┐
    ▼                        ▼
 ┌─────────────┐    ┌──────────────────┐
-│ Emergency   │    │ Specialist       │
-│ Detector    │    │ Recommender      │
+│ Emergency      │    │ Specialist          │
+│ Detector       │    │ Recommender         │
 └──────┬──────┘    └────────┬─────────┘
        │                    │
        └──────┬─────────────┘
               ▼
 ┌──────────────────────────────┐
-│   Precautions Manager        │
-│   (Care recommendations)     │
+│   Precautions Manager              │
+│   (Care recommendations)           │
 └──────────────┬───────────────┘
                │
                ▼
 ┌──────────────────────────────┐
-│    Response Formatter        │
-│    (Results + Visualizations)│
+│    Response Formatter              │
+│    (Results + Visualizations).     │
 └──────────────────────────────┘
 ```
 
